@@ -5,7 +5,7 @@ import Home from './components/Home'
 import AboutMe from './components/AboutMe'
 import Project from './components/Project'
 import Contact from './components/Contact'
-import Blog from './components/Blog/blog'
+import Journal from './components/Journal/journal'
 import Footer from './components/Footer'
 import { Routes, Route } from 'react-router-dom'
 
