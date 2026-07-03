@@ -7,10 +7,12 @@ import Project from './components/Project'
 import Contact from './components/Contact'
 import Journal from './components/Journal/journal'
 import Footer from './components/Footer'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 
 function App() {
   const [darkMode, setDarkMode] = useState(true)
+  const location = useLocation();
+  const isJournalPage = location.pathname === '/journal';
 
   useEffect(() => {
     if (darkMode) {
@@ -50,7 +52,7 @@ function App() {
       </button> */}
 
       <div className="flex flex-col min-h-screen">
-        <Navbar />
+        {!isJournalPage && <Navbar />}
         <main className="grow">
           <Routes>
             <Route path="/" element={

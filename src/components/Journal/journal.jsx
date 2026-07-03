@@ -1,7 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const Journal= () => {
+  const navigate = useNavigate();
   const points = [
     "Who Aayush Barik is",
     "What he is building",
@@ -39,6 +42,15 @@ const Journal= () => {
         <div className="absolute left-[-10rem] top-[-10rem] h-[30rem] w-[30rem] rounded-full bg-[#D6B05E]/10 blur-[100px] dark:bg-[#D6B05E]/5" />
         <div className="absolute right-[-10rem] bottom-[-10rem] h-[30rem] w-[30rem] rounded-full bg-cyan-300/20 blur-[100px] dark:bg-cyan-900/10" />
       </div>
+
+      {/* Back Button */}
+      <button 
+        onClick={() => navigate('/')}
+        className="absolute top-8 left-6 md:left-12 z-20 flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md shadow-sm transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md hover:scale-105 text-slate-700 dark:text-slate-300 group"
+      >
+        <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+        <span className="text-sm font-semibold">Back</span>
+      </button>
 
       <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center">
         
