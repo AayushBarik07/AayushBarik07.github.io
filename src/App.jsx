@@ -62,7 +62,7 @@ function App() {
                 <Footer />
               </>
             } />
-            <Route path="/blog" element={<Blog />} />
+            <Route path="/journal" element={<Journal />} />
           </Routes>
         </main>
       </div>
