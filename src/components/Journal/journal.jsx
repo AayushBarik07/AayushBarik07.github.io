@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const blog = () => {
+const Journal= () => {
   const points = [
     "Who Aayush Barik is",
     "What he is building",
@@ -62,7 +62,7 @@ const blog = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-[clamp(3rem,8vw,6rem)] font-black uppercase tracking-tight text-[#13221c] dark:text-[#f4f1ea] leading-[1.05] mb-6"
         >
-          Blog page, <br />
+          Journal Page, <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D6B05E] via-amber-500 to-amber-700 dark:to-amber-400">
             Coming soon!
           </span>
@@ -119,4 +119,4 @@ const blog = () => {
   );
 }
 
-export default blog;
+export default Journal;

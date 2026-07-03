@@ -11,14 +11,14 @@ export default function Navbar() {
   
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const links = ['Home', 'About', 'Projects', 'Blogs', 'Resume/CV'];
+  const links = ['Home', 'About', 'Projects', 'Journal', 'Resume/CV'];
 
   const sectionMap = {
     Home: 'home',
     About: 'about',
     Projects: 'projects',
     // Skills: 'skills',
-    Blogs: 'blogs',
+    Journal: 'journal',
   };
 
   const handleNavigate = (label) => {
@@ -34,8 +34,8 @@ export default function Navbar() {
       return;
     }
 
-    if (label === 'Blogs') {
-      navigate('/blog');
+    if (label === 'Journal') {
+      navigate('/journal');
       return;
     }
 
