@@ -167,9 +167,17 @@ export default function Certifications() {
           >
             <button 
               onClick={handlePrev}
-              className="absolute left-[-20px] lg:left-[-35px] z-20 w-[50px] h-[50px] lg:w-[70px] lg:h-[70px] bg-white rounded-full shadow-[0_5px_20px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center justify-center text-[#063FF4] hover:scale-110 transition-transform"
+              className="absolute left-[-15px] lg:left-[-35px] z-20 w-[50px] h-[50px] lg:w-[70px] lg:h-[70px] bg-white rounded-full shadow-[0_5px_20px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center justify-center text-[#063FF4] hover:scale-110 transition-transform"
             >
               <ArrowLeft className="w-[20px] h-[20px] lg:w-[30px] lg:h-[30px] stroke-[1.5px]" />
+            </button>
+
+            {/* Mobile Next Arrow (positioned on the image right side) */}
+            <button 
+              onClick={handleNext}
+              className="lg:hidden absolute right-[-15px] z-20 w-[50px] h-[50px] bg-white rounded-full shadow-[0_5px_20px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center justify-center text-[#063FF4] hover:scale-110 transition-transform"
+            >
+              <ArrowRight className="w-[20px] h-[20px] stroke-[1.5px]" />
             </button>
 
             <AnimatePresence mode="wait">
@@ -214,16 +222,6 @@ export default function Certifications() {
                 className="w-[70px] h-[70px] bg-white rounded-full shadow-[0_5px_20px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center justify-center text-[#063FF4] hover:scale-110 transition-transform"
               >
                 <ArrowRight className="w-[30px] h-[30px] stroke-[1.5px]" />
-              </button>
-            </div>
-
-            {/* Mobile Next Arrow (inside natural flow) */}
-            <div className="lg:hidden flex justify-end w-full mb-[20px]">
-              <button 
-                onClick={handleNext}
-                className="w-[50px] h-[50px] bg-white rounded-full shadow-[0_5px_20px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center justify-center text-[#063FF4] hover:scale-110 transition-transform"
-              >
-                <ArrowRight className="w-[20px] h-[20px] stroke-[1.5px]" />
               </button>
             </div>
 

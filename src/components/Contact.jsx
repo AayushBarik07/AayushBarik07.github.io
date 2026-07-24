@@ -369,7 +369,7 @@ export default function Contact() {
         <div className="relative w-full flex-1 bg-[#063FF4] pt-24 pb-12 px-6 z-20">
           
           {/* Background Oversized AAYUSH (Mobile) */}
-          <div className="absolute inset-0 flex items-start justify-center overflow-hidden pointer-events-none z-0 pt-[260px]">
+          <div className="absolute inset-0 flex items-start justify-center overflow-hidden pointer-events-none z-0 pt-[210px]">
             <h1 className="font-[var(--font-display)] font-black text-[20vw] text-black opacity-[0.12] leading-none whitespace-nowrap select-none w-full text-center tracking-tighter">
               AAYUSH
             </h1>

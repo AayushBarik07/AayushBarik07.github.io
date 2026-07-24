@@ -284,7 +284,7 @@ const traitCards = [
     color: "bg-red-500",
     shadow: "shadow-red-500/20",
     desktop: { x: -180, y: -100, rotate: -12 },
-    mobile: { x: -100, y: -140, rotate: -8 }
+    mobile: { x: -110, y: -150, rotate: -8 }
   },
   {
     title: "Problem Solver",
@@ -292,7 +292,7 @@ const traitCards = [
     color: "bg-blue-500",
     shadow: "shadow-blue-500/20",
     desktop: { x: 180, y: -100, rotate: 12 },
-    mobile: { x: 100, y: -140, rotate: 8 }
+    mobile: { x: 110, y: -150, rotate: 8 }
   },
   {
     title: "Vision",
@@ -300,7 +300,7 @@ const traitCards = [
     color: "bg-yellow-500",
     shadow: "shadow-yellow-500/20",
     desktop: { x: -250, y: 80, rotate: -6 },
-    mobile: { x: -120, y: -10, rotate: -4 }
+    mobile: { x: -130, y: -30, rotate: -4 }
   },
   {
     title: "Builder",
@@ -308,7 +308,7 @@ const traitCards = [
     color: "bg-purple-500",
     shadow: "shadow-purple-500/20",
     desktop: { x: 250, y: 80, rotate: 6 },
-    mobile: { x: 120, y: -10, rotate: 4 }
+    mobile: { x: 130, y: -30, rotate: 4 }
   },
   {
     title: "Coder",
@@ -316,7 +316,7 @@ const traitCards = [
     color: "bg-green-500",
     shadow: "shadow-green-500/20",
     desktop: { x: -260, y: 270, rotate: -15 },
-    mobile: { x: -100, y: 120, rotate: -10 }
+    mobile: { x: -130, y: 90, rotate: -10 }
   },
   {
     title: "Development",
@@ -324,7 +324,7 @@ const traitCards = [
     color: "bg-cyan-500",
     shadow: "shadow-cyan-500/20",
     desktop: { x: 260, y: 270, rotate: 15 },
-    mobile: { x: 100, y: 120, rotate: 10 }
+    mobile: { x: 130, y: 90, rotate: 10 }
   }
 ];
 
@@ -362,17 +362,17 @@ function TraitCard({ card, index, isInView, isMobile }) {
       variants={variants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className={`absolute flex items-center gap-3 md:gap-4 p-2 md:p-3 pr-4 md:pr-6 rounded-xl md:rounded-2xl bg-[#0F1115] border border-white/5 shadow-xl ${card.shadow} z-10 whitespace-nowrap`}
+      className={`absolute flex items-center gap-2 md:gap-4 p-1.5 md:p-3 pr-3 md:pr-6 rounded-[10px] md:rounded-2xl bg-[#0F1115] border border-white/5 shadow-xl ${card.shadow} z-10 whitespace-nowrap`}
       style={{
         boxShadow: "0 20px 40px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1)",
         transformStyle: "preserve-3d"
       }}
     >
-      <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg flex items-center justify-center ${card.color}`}>
-        <card.icon className="w-5 h-5 md:w-6 md:h-6 text-white" strokeWidth={2} />
+      <div className={`w-8 h-8 md:w-12 md:h-12 rounded-md md:rounded-lg flex items-center justify-center ${card.color}`}>
+        <card.icon className="w-4 h-4 md:w-6 md:h-6 text-white" strokeWidth={2} />
       </div>
       <div className="flex flex-col">
-        <span className="font-[var(--font-sans)] text-[13px] md:text-[15px] font-bold text-white tracking-wide">
+        <span className="font-[var(--font-sans)] text-[10px] md:text-[15px] font-bold text-white tracking-wide">
           {card.title}
         </span>
         <div className={`w-full h-[2px] mt-1 opacity-60 rounded-full ${card.color}`} />

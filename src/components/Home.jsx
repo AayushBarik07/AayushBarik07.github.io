@@ -26,10 +26,10 @@ export default function Home() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 z-20"
+        className="absolute top-[120px] md:top-24 left-1/2 -translate-x-1/2 z-20"
       >
         <div className="px-5 py-2 rounded-full border border-[var(--electric-blue)] bg-white/50 backdrop-blur-md">
-          <span className="text-[var(--electric-blue)] text-[9px] md:text-[10px] font-bold tracking-[0.15em] uppercase">
+          <span className="text-[var(--electric-blue)] text-[9px] md:text-[10px] font-bold tracking-[0.15em] uppercase text-center md:text-left block">
             Available For Opportunities
           </span>
         </div>
@@ -41,7 +41,7 @@ export default function Home() {
         {/* Background Typography */}
         <motion.div 
           style={{ y: yText }}
-          className="absolute top-[-10%] md:top-[-6%] lg:top-[-2%] xl:top-[2%] left-0 w-full flex flex-col items-center z-10 pointer-events-none"
+          className="absolute top-[14%] md:top-[-6%] lg:top-[-2%] xl:top-[2%] left-0 w-full flex flex-col items-center z-10 pointer-events-none"
         >
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
@@ -61,7 +61,7 @@ export default function Home() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.7 }}
-            className="md:hidden w-full flex flex-col items-center justify-center mb-4 z-20"
+            className="md:hidden w-full flex flex-col items-center justify-center mb-4 z-30"
           >
             <h1 className="font-[var(--font-display)] font-black text-[13.5vw] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 whitespace-nowrap">
               FULL-STACK
@@ -106,7 +106,7 @@ export default function Home() {
         {/* Foreground Portrait */}
         <motion.div 
           style={{ y: yPortrait }}
-          className="relative z-20 w-full max-w-[520px] lg:max-w-[760px] pointer-events-none flex justify-center items-end h-[62vh] lg:h-[78vh]"
+          className="relative z-20 w-[80%] md:w-full max-w-[520px] lg:max-w-[760px] pointer-events-none flex justify-center items-end h-[62vh] lg:h-[78vh] mt-[240px] md:mt-0"
         >
           <img 
             src={profileImage} 
@@ -188,7 +188,7 @@ export default function Home() {
       </motion.div>
 
       {/* MOBILE BOTTOM LAYOUT */}
-      <div className="md:hidden relative w-full px-6 flex flex-col items-start gap-5 pb-12 z-30 mt-[-60px]">
+      <div className="md:hidden relative w-full px-6 flex flex-col items-start gap-5 pb-12 z-30 mt-[-160px]">
         
         {/* Mobile Buttons */}
         <div className="w-full flex flex-col gap-3 z-40 pointer-events-auto">
