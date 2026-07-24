@@ -7,6 +7,7 @@ const navLinks = [
   { label: 'About Me', id: '#about' },
   { label: 'Projects', id: '#projects' },
   { label: 'Certifications', id: '#certifications' },
+  { label: 'Experience', id: '#experience' },
   { label: 'Contact', id: '#contact' }
 ];
 
@@ -32,7 +33,7 @@ export default function Header() {
   useEffect(() => {
     const handleScroll = () => {
       // Find which section is currently mostly in view
-      const sections = ['home', 'skills', 'about', 'projects', 'certifications', 'contact'];
+      const sections = ['home', 'skills', 'about', 'projects', 'certifications', 'experience', 'contact'];
       let currentBlue = false;
       for (const s of sections) {
         const el = document.getElementById(s);
@@ -40,7 +41,7 @@ export default function Header() {
           const rect = el.getBoundingClientRect();
           // If top is above middle of screen and bottom is below middle
           if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-            currentBlue = (s === 'skills' || s === 'projects' || s === 'contact');
+            currentBlue = (s === 'skills' || s === 'projects' || s === 'experience' || s === 'contact');
             break;
           }
         }
@@ -76,7 +77,7 @@ export default function Header() {
         {/* Hamburger Icon */}
         <button 
           onClick={() => setIsOpen(true)}
-          className="pointer-events-auto flex flex-col gap-[6px] p-2 hover:opacity-70 transition-opacity bg-[var(--off-white)]/80 backdrop-blur-sm rounded-lg"
+          className="pointer-events-auto flex flex-col gap-[6px] p-2 hover:opacity-70 transition-opacity bg-[var(--off-white)]/80 backdrop-blur-sm rounded-lg cursor-pointer"
           aria-label="Open menu"
         >
           <span className="w-8 h-[2px] bg-[var(--near-black)]"></span>
@@ -108,7 +109,7 @@ export default function Header() {
               </button>
             </div>
 
-            <nav className="flex-1 flex flex-col justify-center items-center gap-6 md:gap-10">
+            <nav className="flex-1 flex flex-col justify-center items-center gap-4 md:gap-6">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.id}
@@ -117,7 +118,7 @@ export default function Header() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.05 }}
-                  className="text-5xl md:text-7xl font-[var(--font-display)] uppercase text-white hover:text-white/70 transition-colors"
+                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-[var(--font-display)] uppercase text-white hover:text-white/70 transition-colors"
                 >
                   {link.label}
                 </motion.a>

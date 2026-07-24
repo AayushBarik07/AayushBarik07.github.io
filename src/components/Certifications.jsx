@@ -84,7 +84,7 @@ export default function Certifications() {
   const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + certs.length) % certs.length);
   
   const handleScrollToProjects = () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  const handleScrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  const handleScrollToExperience = () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <section id="certifications" className="relative w-full h-auto min-h-[100svh] flex flex-col font-[var(--font-sans)] bg-[#F4F1EB] overflow-x-hidden overflow-y-visible">
@@ -328,10 +328,10 @@ export default function Certifications() {
           className="w-full flex justify-center mt-[40px] lg:mt-[60px] mb-[40px] lg:mb-[60px]"
         >
           <button 
-            onClick={handleScrollToContact}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
+            onClick={handleScrollToExperience}
+            className="group flex items-center justify-center gap-2 w-[240px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
           >
-            <span>SCROLL TO CONTACT</span>
+            <span>SCROLL TO EXPERIENCE</span>
             <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
           </button>
         </motion.div>

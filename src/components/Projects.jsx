@@ -1184,7 +1184,7 @@ export default function Projects() {
       >
         <button 
           onClick={handleScrollToCertifications}
-          className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
+          className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-white text-[#063FF4] rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:scale-105 hover:shadow-[0_10px_20px_rgba(255,255,255,0.15)] transition-all duration-300"
         >
           <span>SCROLL TO CERTIFICATIONS</span>
           <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />

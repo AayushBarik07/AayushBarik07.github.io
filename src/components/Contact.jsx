@@ -135,7 +135,7 @@ export default function Contact() {
         <div className="absolute top-[138px] right-[185px] w-[280px] h-[280px] bg-[#063FF4] rounded-full z-10" />
 
         {/* GIANT CONTACT TEXT (Absolute) */}
-        <div className="absolute top-[276px] w-full text-center z-20 pointer-events-none flex justify-center">
+        <div className="absolute top-[310px] w-full text-center z-20 pointer-events-none flex justify-center">
           <h1 className="font-[var(--font-display)] font-black text-[270px] leading-[0.82] text-[var(--near-black)] tracking-tighter m-0 whitespace-nowrap">
             CONTACT
           </h1>
@@ -357,7 +357,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="relative w-full flex justify-center items-center mt-6 z-10 pointer-events-none">
+          <div className="relative w-full flex justify-center items-center mt-12 z-10 pointer-events-none">
             <div className="absolute right-[5%] top-[10%] w-32 h-32 bg-[#063FF4] rounded-full z-0" />
             <h1 className="font-[var(--font-display)] font-black text-[22vw] leading-[0.75] text-[var(--near-black)] m-0 relative z-10 w-full text-center tracking-tighter">
               CONTACT

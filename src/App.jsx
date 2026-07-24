@@ -6,6 +6,7 @@ import Skills from './components/Skills'
 import About from './components/About'
 import Projects from './components/Projects'
 import Certifications from './components/Certifications'
+import Experience from './components/Experience'
 import Contact from './components/Contact'
 import { Routes, Route } from 'react-router-dom'
 import Journal from './components/Journal/journal'
@@ -31,6 +32,7 @@ function App() {
               <About />
               <Projects />
               <Certifications />
+              <Experience />
               <Contact />
             </>
           } />

@@ -42,10 +42,10 @@ export default function Skills() {
           className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8"
         >
           <div className="relative z-10">
-            <h2 className="font-[var(--font-display)] font-black text-7xl md:text-8xl lg:text-9xl text-white leading-[0.85] tracking-tighter uppercase m-0 drop-shadow-sm">
+            <h2 className="font-[var(--font-display)] font-black text-[clamp(3.5rem,6vw,7.5rem)] text-white leading-[0.85] tracking-tighter uppercase m-0 drop-shadow-sm">
               SKILLS & TOOLS
             </h2>
-            <div className="font-[var(--font-serif)] italic text-4xl md:text-5xl lg:text-6xl text-white font-normal mt-1">
+            <div className="font-[var(--font-serif)] italic text-2xl md:text-3xl text-white font-normal mt-1">
               what I build with
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function Skills() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <div 
             onClick={handleScrollToAbout}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[var(--electric-blue)] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
+            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-white text-[var(--electric-blue)] rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:scale-105 hover:shadow-[0_10px_20px_rgba(255,255,255,0.15)] transition-all duration-300"
           >
             <span>Scroll to About</span>
             <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
