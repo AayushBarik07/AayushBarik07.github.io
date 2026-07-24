@@ -1,16 +1,16 @@
 import React from 'react';
 
-export default function Journal() {
+const Journal = () => {
   return (
-    <div className="w-full min-h-screen pt-32 px-6 md:px-12 bg-[#F4F1EB]">
-      <div className="max-w-[1400px] mx-auto">
-        <h1 className="font-[var(--font-display)] font-black text-6xl md:text-8xl text-[var(--near-black)] uppercase tracking-tighter mb-4">
-          Journal
-        </h1>
-        <p className="font-[var(--font-sans)] text-lg text-gray-600">
-          Coming soon...
-        </p>
-      </div>
+    <div className="w-full min-h-screen bg-[#F4F1EB] flex flex-col items-center justify-center pt-24 px-6">
+      <h1 className="font-[var(--font-display)] text-4xl lg:text-6xl font-black text-[var(--near-black)] uppercase mb-4 text-center">
+        Journal
+      </h1>
+      <p className="font-[var(--font-sans)] text-[var(--medium-grey)] text-center text-lg">
+        Coming soon.
+      </p>
     </div>
   );
-}
+};
+
+export default Journal;
