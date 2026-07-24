@@ -1,81 +1,44 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FaGithub,
-  FaXTwitter,
-  FaLinkedin,
-  FaArrowRight,
-  FaPaperPlane,
-  FaEnvelope,
-  FaLocationDot,
-} from 'react-icons/fa6';
-import AIChar_2_removebg from '../assets/AIChar_2-removebg.png';
+import { ArrowUp, ArrowDownRight, ArrowUpRight, Plus, X, Mail, Check, Copy } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import profileImage from '../assets/Profile(1).png';
 
-const thinBorder = 'border border-white/30';
-const glass = 'bg-white/20 dark:bg-slate-900/40 backdrop-blur-xl backdrop-saturate-150';
-
-const socials = [
-  {
-    name: 'GitHub',
-    handle: '@aayushbarik',
-    href: 'https://github.com/AayushBarik07',
-    icon: FaGithub,
-    dot: 'bg-slate-700',
-  },
-  {
-    name: 'LinkedIn',
-    handle: 'Aayush Barik',
-    href: 'https://www.linkedin.com/in/aayush-barik-49882b247/',
-    icon: FaLinkedin,
-    dot: 'bg-blue-600',
-  },
-  {
-    name: 'Twitter / X',
-    handle: '@aayushbarik',
-    href: 'https://x.com/aayush_barik',
-    icon: FaXTwitter,
-    dot: 'bg-black',
-  },
-];
-
-const info = [
-  { icon: FaLocationDot, label: 'Location', value: 'India' },
-  { icon: FaEnvelope, label: 'Email', value: 'superbsup45@gmail.com' },
-];
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
-
-const Contact = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
+export default function Contact() {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  
+  // Form State
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSendEmail = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
+    
     try {
       await emailjs.send(
         'service_wgo8wec',
         'template_zudlrrh',
-        { from_name: form.name, from_email: form.email, message: form.message },
+        { 
+          from_name: form.name, 
+          from_email: form.email, 
+          subject: form.subject,
+          message: form.message 
+        },
         'va0_xXIbVC3vM64Tl'
       );
       setSent(true);
-      setForm({ name: '', email: '', message: '' });
+      setForm({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setSent(false), 5000);
     } catch (err) {
       console.error('EmailJS error:', err);
       setError('Failed to send message. Please try again.');
@@ -84,297 +47,505 @@ const Contact = () => {
     }
   };
 
+  const handleCopy = () => {
+    navigator.clipboard.writeText('superbsup45@gmail.com');
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
+  };
+
+  const handleScrollToCertifications = () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' });
+  const handleScrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
   return (
-    // ✅ FIX 1: Removed h-screen and overflow-hidden — let content breathe
-    <section
-      id="contact"
-      className="relative min-h-screen bg-[#f4f1ea] dark:bg-[#13221c] py-16 pb-24"
-    >
-      {/* ── Background decorations ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:80px_80px]" />
-        <svg className="absolute right-0 top-0 h-full w-full opacity-50" viewBox="0 0 1200 800" fill="none">
-          <path d="M650 500C780 450 760 350 900 300C1040 250 1080 150 1200 120" stroke="#D6B05E" strokeWidth="2" />
-          <path d="M620 550C760 500 780 390 930 340C1080 290 1120 170 1200 150" stroke="#D6B05E" strokeWidth="1.5" />
-          <circle cx="1030" cy="120" r="45" stroke="#D6B05E" strokeWidth="1" />
-          <circle cx="1140" cy="100" r="55" stroke="#D6B05E" strokeWidth="1" />
-        </svg>
-        <div className="absolute left-[-6rem] bottom-[6rem] h-[20rem] w-[20rem] rounded-full bg-cyan-300/20 blur-3xl" />
-        <div className="absolute right-[-4rem] top-[4rem] h-[14rem] w-[14rem] rounded-full bg-sky-300/20 blur-3xl" />
-        <div className="absolute left-[40%] top-[30%] h-[16rem] w-[16rem] rounded-full bg-indigo-200/10 blur-3xl" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-6">
-
-        {/* ── Section heading ── */}
-        {/* ✅ FIX 2: Removed the duplicate nested h1/motion.h1, clean single heading block */}
-        <div className="mb-12 text-center">
-          <p className="text-[#D6B05E] uppercase tracking-[4px] text-xs font-bold mb-3">
-            CONTACT
-          </p>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="text-[clamp(3.5rem,10vw,7rem)] font-black uppercase leading-none text-[#13221c] dark:text-[#f4f1ea]"
-          >
-            GET IN TOUCH
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-            className="max-w-xl mx-auto mt-4 text-slate-500 dark:text-slate-400 text-base"
-          >
-            Got a project in mind, want to collaborate, or just want to say hello?
-            I'm currently open to work and would love to hear from you.
-          </motion.p>
+    <section id="contact" className="relative w-full min-h-[100svh] h-auto flex flex-col font-[var(--font-sans)] bg-[#063FF4] overflow-x-hidden overflow-y-visible">
+      
+      {/* 
+        DESKTOP LAYOUT (lg and above): 
+        Hybrid layout. Absolute positioning for the complex upper composition,
+        standard document flow for the bottom content to support expansion.
+      */}
+      <div className="hidden lg:flex w-full h-full flex-col relative flex-1">
+        
+        {/* ABSOLUTE BACKGROUNDS */}
+        <div className="absolute top-0 left-0 w-full h-[472px] bg-[#F4F1EB] z-0">
+          {/* Subtle Paper Noise */}
+          {/* <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-multiply" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} /> */}
         </div>
 
-        {/* ── Two-column layout ── */}
-        {/* ✅ FIX 3: Removed h-[75vh] and items-stretch that clipped content */}
-        <div className="grid lg:grid-cols-[400px_1fr] gap-8 items-start">
+        {/* LOWER ELECTRIC BLUE AREA BACKGROUND */}
+        <div className="absolute top-[472px] left-0 w-full bottom-0 z-0 pointer-events-none">
+          {/* Subtle Blueprint Grid */}
+          <div className="absolute inset-0 border-t border-white/10" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+          {/* Background Oversized AAYUSH */}
+          <div className="absolute inset-0 flex items-start justify-center overflow-hidden pointer-events-none z-0 pt-[350px]">
+            <h1 className="font-[var(--font-display)] font-black text-[17vw] text-black opacity-[0.12] leading-none whitespace-nowrap select-none w-full text-center tracking-tighter">
+              AAYUSH
+            </h1>
+          </div>
+        </div>
 
-          {/* ══ LEFT PANEL ══ */}
-          <motion.aside variants={container} initial="hidden" animate="show">
-            <motion.div
-              variants={fadeUp}
-              className={`relative overflow-hidden rounded-3xl ${thinBorder} ${glass} shadow-lg shadow-black/5 flex flex-col`}
+        {/* HEADER CONTROLS (Absolute) */}
+        {/* <div className="absolute top-[32px] left-[48px] z-50">
+          <h1 className="font-[var(--font-sans)] text-xl font-black text-[var(--near-black)] uppercase tracking-tighter flex items-end">
+            AAYUSH<span className="w-2 h-2 bg-[#063FF4] rounded-full mb-1 ml-0.5"></span>
+          </h1>
+        </div> */}
+
+
+        {/* SECTION PILLS (Absolute) */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.5 }}
+          transition={{ duration: 0.6 }}
+          className="absolute top-[40px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-50"
+        >
+          <div className="w-[260px] h-[36px] flex items-center justify-center rounded-full border border-[#063FF4] text-[#063FF4] text-xs font-bold tracking-[0.15em] uppercase bg-transparent">
+            06 / CONTACT
+          </div>
+          <button 
+            onClick={handleScrollToCertifications}
+            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors mt-4"
+          >
+            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
+            <span>BACK TO CERTIFICATIONS</span>
+          </button>
+        </motion.div>
+
+        {/* SUPPORTING LINES (Absolute) */}
+        <div className="absolute top-[173px] w-full text-center z-20">
+          <p className="font-[var(--font-sans)] text-[18px] text-[var(--medium-grey)] font-medium tracking-widest uppercase">
+            MEANINGFUL PRODUCTS START WITH A CONVERSATION <span className="text-[#063FF4] ml-2">✶</span>
+          </p>
+        </div>
+        <div className="absolute top-[211px] w-full text-center z-20">
+          <p className="font-[var(--font-sans)] text-[18px] text-[var(--medium-grey)] font-medium tracking-widest uppercase">
+            FULL-STACK COLLABORATION • IDEAS TO REALITY <span className="text-[#063FF4] ml-2">✶</span>
+          </p>
+        </div>
+
+        {/* TAGLINE (Absolute) */}
+        <div className="absolute top-[235px] left-[90px] z-20">
+          <span className="font-[var(--font-serif)] italic text-[29px] text-[var(--near-black)] font-normal">
+            let's build something useful
+          </span>
+        </div>
+
+        {/* BLUE CIRCLE (Absolute) */}
+        <div className="absolute top-[138px] right-[185px] w-[280px] h-[280px] bg-[#063FF4] rounded-full z-10" />
+
+        {/* GIANT CONTACT TEXT (Absolute) */}
+        <div className="absolute top-[276px] w-full text-center z-20 pointer-events-none flex justify-center">
+          <h1 className="font-[var(--font-display)] font-black text-[270px] leading-[0.82] text-[var(--near-black)] tracking-tighter m-0 whitespace-nowrap">
+            CONTACT
+          </h1>
+        </div>
+
+        {/* PORTRAIT (Absolute) */}
+        <div className="absolute top-[418px] left-[46%] -translate-x-1/2 z-30 pointer-events-none">
+          <img 
+            src={profileImage} 
+            alt="Aayush Barik" 
+            className="w-[640px] max-w-[76vw] h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.15)]"
+          />
+        </div>
+
+        {/* RELATIVE FLOWING CONTENT */}
+        <div className="relative z-40 w-full flex flex-col pt-[590px] flex-1">
+          <div className="w-full flex justify-between px-[85px]">
+            
+            {/* Left Social Block */}
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.5 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="w-[300px]"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-cyan-100/10 pointer-events-none rounded-3xl" />
-              <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+              <h3 className="font-[var(--font-sans)] text-[20px] font-bold text-white tracking-wider uppercase mb-2">
+                CONNECT WITH ME
+              </h3>
+              <p className="font-[var(--font-sans)] text-[16px] text-white font-normal leading-[1.4] mb-8">
+                Open to projects, roles and<br/>meaningful collaborations.
+              </p>
 
-              {/* Character image */}
-              <div className="flex items-end justify-center pt-8 px-6">
-                <motion.img
-                  src={AIChar_2_removebg}
-                  alt="Aayush Barik"
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-full max-w-[200px] h-auto object-contain mix-blend-multiply drop-shadow-md"
-                />
-              </div>
-
-              {/* Name + title */}
-              <div className="relative px-5 pt-3 pb-4 text-center">
-                <h3 className="text-3xl font-black text-[#13221c] dark:text-[#f4f1ea]">Aayush Barik</h3>
-                <p className="mt-2 uppercase tracking-[4px] text-sm text-slate-400">
-                  WEB DEVELOPER <span className="mx-2">•</span>
-                  <span className="text-blue-500">OPEN TO WORK</span>
-                </p>
-              </div>
-
-              <div className="mx-5 border-t border-white/40" />
-
-              {/* Info rows */}
-              <div className="grid grid-cols-2 gap-3 p-5">
-                {info.map(({ icon: Icon, label, value }, index) => (
-                  <motion.div
-                    key={label}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    whileHover={{ y: -4 }}
-                    // ✅ FIX: Email card spans full width so the value isn't truncated
-                    className={`group rounded-2xl border border-black/5 bg-white/30 dark:bg-slate-800/40 backdrop-blur-sm px-4 py-4 transition-all duration-300 hover:bg-white/50 dark:hover:bg-slate-700/50 hover:shadow-lg hover:shadow-black/5 ${
-                      label === 'Email' ? 'col-span-2' : ''
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D6B05E]/40 bg-white/40 dark:bg-slate-700/60 text-[#D6B05E] transition-all duration-300 group-hover:scale-110">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">{label}</p>
-                        {/* ✅ FIX: Removed truncate, allow text to wrap naturally */}
-                        <p className="mt-0.5 text-sm font-semibold text-[#1E2A44] dark:text-slate-100 break-all">{value}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="mx-5 border-t border-white/40" />
-
-              {/* Social links */}
-              <div className="px-5 py-5">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-px w-6 bg-[#D6B05E]" />
-                  <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">Elsewhere</p>
+              <div className="flex flex-col gap-3 mb-6">
+                <SocialIcon Icon={FaGithub} href="https://github.com/AayushBarik07" label="GITHUB" />
+                <SocialIcon Icon={FaLinkedin} href="https://www.linkedin.com/in/aayush-barik-49882b247/" label="LINKEDIN" />
+                <SocialIcon Icon={FaTwitter} href="https://x.com/aayush_barik" label="X / TWITTER" />
+                
+                <div className="flex items-center gap-3 group">
+                  <div className="w-[40px] h-[40px] bg-white rounded-[10px] flex items-center justify-center text-[var(--near-black)] shadow-sm shrink-0 cursor-pointer" onClick={handleCopy}>
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-[var(--font-sans)] text-[15px] font-bold tracking-widest text-white">superbsup45@gmail.com</span>
+                    <button 
+                      onClick={handleCopy}
+                      className="flex items-center justify-center px-2 py-0.5 border border-white rounded-[6px] text-[10px] font-bold text-white uppercase tracking-wider hover:bg-white hover:text-[#063FF4] transition-colors"
+                    >
+                      {isCopied ? 'COPIED' : 'COPY'}
+                    </button>
+                  </div>
                 </div>
-                <div className="space-y-3">
-                  {socials.map((s, index) => {
-                    const Icon = s.icon;
-                    return (
-                      <motion.a
-                        key={s.name}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.4, delay: index * 0.08 }}
-                        whileHover={{ x: 8, scale: 1.01 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="group flex items-center gap-4 rounded-2xl border border-white/40 bg-white/30 dark:bg-slate-800/40 px-4 py-3 backdrop-blur-sm transition-all duration-300 hover:bg-white/50 dark:hover:bg-slate-700/50 hover:shadow-lg hover:shadow-black/5"
-                      >
-                        <span className={`h-2.5 w-2.5 rounded-full ${s.dot} shrink-0`} />
-                        <Icon className="h-5 w-5 text-slate-700 dark:text-slate-300 shrink-0" />
-                        <span className="flex-1 text-[15px] font-semibold text-slate-800 dark:text-slate-200">{s.name}</span>
-                        <span className="hidden sm:block text-sm text-slate-400">{s.handle}</span>
-                        <FaArrowRight className="h-3.5 w-3.5 text-slate-300" />
-                      </motion.a>
-                    );
-                  })}
-                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="relative flex h-3 w-3">
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#1fd655]"></span>
+                </span>
+                <span className="font-[var(--font-sans)] text-[13px] font-bold tracking-widest text-white uppercase">
+                  AVAILABLE FOR OPPORTUNITIES
+                </span>
               </div>
             </motion.div>
-          </motion.aside>
 
-          {/* ══ RIGHT PANEL — FORM ══ */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            className="relative overflow-hidden rounded-[40px] border border-black/5 dark:border-white/10 bg-white/25 dark:bg-slate-900/40 backdrop-blur-md p-8 shadow-xl shadow-black/5"
-          >
-            {/* Gold Spiral Decoration */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <svg className="absolute -right-10 -top-10 w-[500px] h-[500px] opacity-40" viewBox="0 0 500 500" fill="none">
-                <path d="M250 250C320 250 380 200 380 130C380 60 320 20 250 20C180 20 120 70 120 140C120 210 180 250 250 250Z" stroke="#D6B05E" strokeWidth="1" />
-                <path d="M250 250C340 250 420 180 420 90C420 0 340 -70 250 -70C160 -70 80 0 80 90C80 180 160 250 250 250Z" stroke="#D6B05E" strokeWidth="1" />
-                <path d="M250 250C370 250 470 160 470 40C470 -80 370 -170 250 -170C130 -170 30 -80 30 40C30 160 130 250 250 250Z" stroke="#D6B05E" strokeWidth="1" />
-              </svg>
-            </div>
-
-            <div className="relative z-10">
-              <div className="mb-8">
-                <p className="text-[#D6B05E] uppercase tracking-[4px] text-xb text-4xl font-bold mb-3">LET'S CONNECT</p>
-                {/* <h2 className="text-4xl font-black text-[#1E2A44] leading-none">LET'S CONNECT</h2> */}
-                <p className="mt-4 text-slate-500 dark:text-slate-400 max-w-lg">
-                  Have an idea, project, opportunity, or just want to say hello? I'd love to hear from you.
-                </p>
+            {/* Right Expandable Form */}
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.5 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="w-full max-w-[470px] flex flex-col items-end pb-[40px]"
+            >
+              
+              <div className="h-[20px] mb-[12px] flex items-end justify-end">
+                {!isExpanded && (
+                  <div className="flex items-center gap-2 text-white font-[var(--font-sans)] text-[11px] font-bold tracking-[0.2em] uppercase cursor-pointer" onClick={() => setIsExpanded(true)}>
+                    CLICK TO EXPAND <ArrowDownRight className="w-3 h-3" />
+                  </div>
+                )}
               </div>
 
-              <AnimatePresence mode="wait">
-                {sent ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }}
-                    transition={{ duration: 0.4 }}
-                    className="flex flex-col items-center justify-center gap-5 py-20 text-center"
-                  >
-                    <motion.div
-                      animate={{ scale: [1, 1.08, 1] }}
-                      transition={{ duration: 0.8 }}
-                      className="flex h-20 w-20 items-center justify-center rounded-full bg-[#1E2A44] text-white"
-                    >
-                      <FaPaperPlane className="h-7 w-7" />
-                    </motion.div>
-                    <div>
-                      <p className="text-2xl font-black text-[#1E2A44] dark:text-[#f4f1ea]">Message Sent!</p>
-                      <p className="mt-2 text-slate-500 dark:text-slate-400">Thank you for reaching out. I'll get back to you soon.</p>
-                    </div>
-                    <button
-                      onClick={() => { setSent(false); setForm({ name: '', email: '', message: '' }); }}
-                      className="mt-3 text-sm font-semibold text-[#D6B05E] hover:text-[#1E2A44] transition-colors cursor-pointer"
-                    >
-                      Send another message
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    onSubmit={handleSubmit}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="space-y-6"
-                  >
-                    {error && (
-                      <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{error}</div>
+              <motion.div 
+                layout
+                className="w-full bg-[#F4F1EB] rounded-[12px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] overflow-hidden relative box-border"
+              >
+                <div 
+                  className="p-8 pb-4 cursor-pointer relative"
+                  onClick={() => !isExpanded && setIsExpanded(true)}
+                >
+                  <h4 className="font-[var(--font-sans)] text-[12px] font-bold text-black tracking-[0.1em] uppercase mb-[12px]">
+                    HAVE A PROJECT OR OPPORTUNITY?
+                  </h4>
+                  <div className="pr-[100px]">
+                    <h3 className="font-[var(--font-display)] font-black text-[58px] leading-[0.95] text-[var(--near-black)] uppercase tracking-tighter m-0 mb-[12px]">
+                      LET'S TALK
+                    </h3>
+                  </div>
+                  {!isExpanded && (
+                    <p className="font-[var(--font-sans)] text-[16px] text-gray-500 mb-[34px]">
+                      Open the full contact form
+                    </p>
+                  )}
+                  
+                  {/* Plus or Close Button */}
+                  <div className="absolute top-[26px] right-[26px] z-50">
+                    {!isExpanded ? (
+                      <button aria-label="Open contact form" type="button" className="w-[76px] h-[76px] bg-[#063FF4] rounded-full flex items-center justify-center text-white shadow-[0_20px_40px_-10px_rgba(6,63,244,0.6)] hover:scale-105 transition-transform cursor-pointer" onClick={(e) => { e.stopPropagation(); setIsExpanded(true); }}>
+                        <Plus className="w-8 h-8 stroke-[1.5px]" />
+                      </button>
+                    ) : (
+                        <button aria-label="Close contact form" type="button" className="w-[76px] h-[76px] bg-[#063FF4] rounded-full flex items-center justify-center text-white shadow-[0_20px_40px_-10px_rgba(6,63,244,0.6)] hover:scale-105 transition-transform cursor-pointer" onClick={(e) => { e.stopPropagation(); setIsExpanded(false); }}>
+                        <X className="w-8 h-8 stroke-[1.5px]" />
+                      </button>
                     )}
+                  </div>
+                </div>
 
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <label className="block text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">Name</label>
-                        <input
-                          required name="name" type="text" value={form.name} onChange={handleChange}
-                          placeholder="Aayush Barik"
-                          className="w-full rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-slate-800/50 px-5 py-4 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none transition-all duration-300 focus:border-[#D6B05E] focus:bg-white dark:focus:bg-slate-800"
-                        />
+                <AnimatePresence>
+                  {!isExpanded && (
+                    <motion.div 
+                      initial={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="px-8 pb-[30px] overflow-hidden"
+                    >
+                      <div className="w-full h-[1px] bg-gray-300 mb-[24px]" />
+                      <div className="font-[var(--font-sans)] text-[16px] text-gray-500 mb-[32px] capitalize">
+                        Name <span className="px-1 text-gray-400">•</span> Email <span className="px-1 text-gray-400">•</span> Subject <span className="px-1 text-gray-400">•</span> Message
                       </div>
-                      <div className="space-y-2">
-                        <label className="block text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">Email</label>
-                        <input
-                          required name="email" type="email" value={form.email} onChange={handleChange}
-                          placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-slate-800/50 px-5 py-4 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none transition-all duration-300 focus:border-[#D6B05E] focus:bg-white dark:focus:bg-slate-800"
-                        />
-                      </div>
-                    </div>
+                      <a href="mailto:superbsup45@gmail.com" className="font-[var(--font-sans)] text-[16px] font-bold tracking-wider uppercase text-[#063FF4] flex items-center gap-1 w-max hover:underline" onClick={e => e.stopPropagation()}>
+                        EMAIL ME DIRECTLY <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </motion.div>
+                  )}
 
-                    <div className="space-y-2">
-                      <label className="block text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">Message</label>
-                      <textarea
-                        required name="message" rows={7} value={form.message} onChange={handleChange}
-                        placeholder="Tell me about your project, idea, or just say hello..."
-                        className="w-full resize-none rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-slate-800/50 px-5 py-4 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none transition-all duration-300 focus:border-[#D6B05E] focus:bg-white dark:focus:bg-slate-800"
-                      />
-                    </div>
+                  {isExpanded && (
+                    <motion.div 
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="px-8 pb-8 overflow-hidden"
+                    >
+                      <form className="flex flex-col gap-[18px] mt-[10px]" onSubmit={handleSendEmail}>
+                        {sent && <div className="p-3 bg-green-100 text-green-700 rounded-lg text-sm font-bold text-center">Message sent successfully!</div>}
+                        {error && <div className="p-3 bg-red-100 text-red-700 rounded-lg text-sm font-bold text-center">{error}</div>}
+                        <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="Name" className="w-full px-[16px] h-[56px] bg-white border border-gray-200 rounded-[10px] font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4]" required />
+                        <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="Email" className="w-full px-[16px] h-[56px] bg-white border border-gray-200 rounded-[10px] font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4]" required />
+                        <input type="text" name="subject" value={form.subject} onChange={handleChange} placeholder="Subject" className="w-full px-[16px] h-[56px] bg-white border border-gray-200 rounded-[10px] font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4]" required />
+                        <textarea name="message" value={form.message} onChange={handleChange} placeholder="Message" rows={4} className="w-full p-[16px] min-h-[130px] bg-white border border-gray-200 rounded-[10px] font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4] resize-y" required></textarea>
+                        
+                        <div className="flex gap-4 mt-[6px]">
+                           <button type="submit" disabled={loading} className="flex-1 h-[56px] bg-[#063FF4] hover:bg-blue-700 text-white rounded-[10px] text-[12px] font-bold tracking-widest uppercase transition-colors shadow-sm disabled:opacity-50 cursor-pointer">
+                            {loading ? 'SENDING...' : 'SEND MESSAGE'}
+                          </button>
+                          <button type="button" onClick={() => setIsExpanded(false)} className="px-8 h-[56px] bg-gray-200 hover:bg-gray-300 text-[var(--near-black)] rounded-[10px] text-[12px] font-bold tracking-widest uppercase transition-colors cursor-pointer">
+                            Close
+                          </button>
+                        </div>
+                      </form>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            </motion.div>
+          </div>
 
-                    <div className="flex justify-end pt-2">
-                      <motion.button
-                        type="submit"
-                        disabled={loading}
-                        whileHover={{ y: -3, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="group relative overflow-hidden inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm font-semibold text-white cursor-pointer transition-all duration-300 bg-gradient-to-b
-                          from-[#294239]
-                          via-[#1d322a]
-                          to-[#13221c]
+          <div className="flex-1 min-h-[40px]"></div>
 
-                          shadow-[0_12px_24px_rgba(0,0,0,0.35),inset_0_2px_2px_rgba(255,255,255,0.12),inset_0_-2px_2px_rgba(0,0,0,0.25)]
-
-                          hover:from-indigo-500
-                          hover:via-indigo-500
-                          hover:to-indigo-600
-                          hover:text-white 
-                          hover:shadow-[0_15px_30px_rgba(99,102,241,0.4),inset_0_2px_2px_rgba(255,255,255,0.2)]
-                          transition-all duration-300 
-                          hover:-translate-y-1
-                        ">
-                        {/* Top glossy highlight */}
-                        <span className="absolute left-2 right-2 top-1 h-[35%] rounded-full bg-white/10 blur-md" />
-
-                        {/* Right side shine */}
-                        <span className="absolute right-3 top-2 h-[70%] w-6 rounded-full bg-white/10 blur-sm" />
-
-                        {loading ? (
-                          <>
-                            <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                            <span className="relative z-10">Sending...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span className="relative z-10">Send Message</span>
-                            <FaArrowRight className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-                          </>
-                        )}
-                      </motion.button>
-                    </div>
-                  </motion.form>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-
+          {/* FOOTER IN FLOW */}
+          <div className="w-full px-[50px] mt-auto">
+            <div className="w-full h-[1px] bg-white/20" />
+            <footer className="w-full py-6 flex justify-between items-center relative z-20">
+              <div className="font-[var(--font-sans)] text-[12px] font-bold tracking-[0.15em] uppercase text-white">
+                © 2026 AAYUSH BARIK
+              </div>
+              <div className="font-[var(--font-sans)] text-[12px] font-bold tracking-[0.15em] uppercase text-white absolute left-1/2 -translate-x-1/2">
+                FULL-STACK DEVELOPER
+              </div>
+              <button onClick={handleScrollToTop} className="px-4 py-2 bg-white text-[var(--near-black)] rounded-full font-[var(--font-sans)] text-[10px] font-bold tracking-widest uppercase flex items-center gap-2 transition-transform hover:scale-105 shadow-sm cursor-pointer">
+                RETURN TO TOP <ArrowUp className="w-3 h-3" />
+              </button>
+            </footer>
+          </div>
         </div>
+
+      </div>
+
+      {/* 
+        MOBILE LAYOUT (below lg): 
+        Flow layout for smaller screens. 
+      */}
+      <div className="lg:hidden w-full relative z-10 flex flex-col flex-1">
+        
+        {/* UPPER OFF-WHITE AREA (Mobile) */}
+        <div className="relative w-full bg-[#F4F1EB] pt-24 pb-20 z-10 flex flex-col items-center overflow-hidden">
+          
+          <div className="flex flex-col items-center gap-3 relative z-20 w-full px-6 mb-8">
+            <div className="px-6 py-1.5 rounded-full border border-[#063FF4] text-[#063FF4] text-[10px] font-bold tracking-widest uppercase bg-transparent">
+              06 / CONTACT
+            </div>
+            <button 
+            onClick={handleScrollToCertifications}
+            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-[#F4F1EB] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors mt-4"
+          >
+            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
+            <span>Back to Certifications</span>
+          </button>
+          </div>
+
+          <div className="text-center relative z-20 w-full px-6 mb-8">
+            <p className="font-[var(--font-sans)] text-[9px] text-[var(--medium-grey)] font-bold tracking-[0.1em] uppercase mb-2">
+              MEANINGFUL PRODUCTS START WITH A CONVERSATION
+            </p>
+            <p className="font-[var(--font-sans)] text-[9px] text-[var(--medium-grey)] font-bold tracking-[0.1em] uppercase mb-4">
+              FULL-STACK COLLABORATION • IDEAS TO REALITY
+            </p>
+            <div className="font-[var(--font-serif)] italic text-2xl text-[var(--near-black)] font-normal">
+              let's build something useful
+            </div>
+          </div>
+
+          <div className="relative w-full flex justify-center items-center mt-6 z-10 pointer-events-none">
+            <div className="absolute right-[5%] top-[10%] w-32 h-32 bg-[#063FF4] rounded-full z-0" />
+            <h1 className="font-[var(--font-display)] font-black text-[22vw] leading-[0.75] text-[var(--near-black)] m-0 relative z-10 w-full text-center tracking-tighter">
+              CONTACT
+            </h1>
+          </div>
+        </div>
+
+        {/* LOWER ELECTRIC BLUE AREA (Mobile) */}
+        <div className="relative w-full flex-1 bg-[#063FF4] pt-24 pb-12 px-6 z-20">
+          
+          {/* Background Oversized AAYUSH (Mobile) */}
+          <div className="absolute inset-0 flex items-start justify-center overflow-hidden pointer-events-none z-0 pt-[260px]">
+            <h1 className="font-[var(--font-display)] font-black text-[20vw] text-black opacity-[0.12] leading-none whitespace-nowrap select-none w-full text-center tracking-tighter">
+              AAYUSH
+            </h1>
+          </div>
+
+          <div className="absolute top-[-72px] left-[46%] -translate-x-1/2 z-30 pointer-events-none">
+            <img 
+              src={profileImage} 
+              alt="Aayush Barik" 
+              className="w-[390px] max-w-[86vw] h-auto object-contain drop-shadow-xl"
+            />
+          </div>
+
+          <div className="relative z-40 w-full flex flex-col gap-12 mt-[208px]">
+            
+            {/* Connect Section (Mobile) */}
+            <div className="w-full flex flex-col">
+              <h3 className="font-[var(--font-sans)] text-[12px] font-bold text-white tracking-widest uppercase mb-4">
+                CONNECT WITH ME
+              </h3>
+              <p className="font-[var(--font-sans)] text-[14px] text-white font-normal leading-[1.4] mb-8">
+                Open to projects, roles and<br/>meaningful collaborations.
+              </p>
+
+              <div className="flex flex-col gap-3 mb-8">
+                <SocialIcon Icon={FaGithub} href="https://github.com/AayushBarik07" label="GITHUB" />
+                <SocialIcon Icon={FaLinkedin} href="https://www.linkedin.com/in/aayush-barik-49882b247/" label="LINKEDIN" />
+                <SocialIcon Icon={FaTwitter} href="https://x.com/aayush_barik" label="X / TWITTER" />
+                
+                <div className="flex items-center gap-3 mt-2">
+                  <div className="w-10 h-10 bg-white rounded-[10px] flex items-center justify-center text-[var(--near-black)] shadow-sm shrink-0" onClick={handleCopy}>
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="flex flex-col items-start gap-1">
+                    <span className="font-[var(--font-sans)] text-xs font-bold text-white">superbsup45@gmail.com</span>
+                    <button 
+                      onClick={handleCopy}
+                      className="flex items-center justify-center px-2 py-0.5 border border-white rounded-[6px] text-[9px] font-bold text-white uppercase"
+                    >
+                      {isCopied ? 'COPIED' : 'COPY'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="relative flex h-3 w-3">
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#1fd655]"></span>
+                </span>
+                <span className="font-[var(--font-sans)] text-[10px] font-bold tracking-widest text-white uppercase">
+                  AVAILABLE FOR OPPORTUNITIES
+                </span>
+              </div>
+            </div>
+
+            {/* Expandable Form (Mobile) */}
+            <div className="w-full flex flex-col items-end pb-8">
+              
+              <div className="h-[20px] mb-[12px] flex items-end justify-end w-full">
+                {!isExpanded && (
+                  <div className="flex items-center gap-2 text-white font-[var(--font-sans)] text-[9px] font-bold tracking-widest uppercase cursor-pointer" onClick={() => setIsExpanded(true)}>
+                    CLICK TO EXPAND <ArrowDownRight className="w-3 h-3" />
+                  </div>
+                )}
+              </div>
+
+              <motion.div 
+                layout
+                className="w-full bg-[#F4F1EB] rounded-[12px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] overflow-hidden text-left relative"
+              >
+                <div className="p-6 pb-4 cursor-pointer relative" onClick={() => !isExpanded && setIsExpanded(true)}>
+                  <h4 className="font-[var(--font-sans)] text-[9px] font-bold text-black tracking-[0.1em] uppercase mb-2">
+                    HAVE A PROJECT OR OPPORTUNITY?
+                  </h4>
+                  <div className="pr-[60px]">
+                    <h3 className="font-[var(--font-display)] font-black text-4xl text-[var(--near-black)] uppercase tracking-tight m-0 leading-none mb-3">
+                      LET'S TALK
+                    </h3>
+                  </div>
+                  {!isExpanded && (
+                    <p className="font-[var(--font-sans)] text-sm text-gray-500 mb-6">
+                      Open the full contact form
+                    </p>
+                  )}
+                  
+                  <div className="absolute top-6 right-6 z-50">
+                    {!isExpanded ? (
+                      <button type="button" className="w-12 h-12 bg-[#063FF4] rounded-full flex items-center justify-center text-white shadow-md cursor-pointer" onClick={(e) => { e.stopPropagation(); setIsExpanded(true); }}>
+                        <Plus className="w-5 h-5" />
+                      </button>
+                    ) : (
+                      <button type="button" className="w-12 h-12 bg-[#063FF4] rounded-full flex items-center justify-center text-white shadow-md cursor-pointer" onClick={(e) => { e.stopPropagation(); setIsExpanded(false); }}>
+                        <X className="w-5 h-5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <AnimatePresence>
+                  {!isExpanded && (
+                    <motion.div 
+                      initial={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="px-6 pb-6 overflow-hidden"
+                    >
+                      <div className="w-full h-[1px] bg-gray-300 mb-4" />
+                      <div className="font-[var(--font-sans)] text-xs text-gray-500 mb-6 capitalize leading-relaxed">
+                        Name • Email • Subject • Message
+                      </div>
+                      <a href="mailto:superbsup45@gmail.com" className="font-[var(--font-sans)] text-[10px] font-bold tracking-wider uppercase text-[#063FF4] flex items-center gap-1 w-max" onClick={e => e.stopPropagation()}>
+                        EMAIL ME DIRECTLY <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    </motion.div>
+                  )}
+
+                  {isExpanded && (
+                    <motion.div 
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="px-6 pb-6 overflow-hidden"
+                    >
+                      <form className="flex flex-col gap-4 mt-2" onSubmit={handleSendEmail}>
+                        {sent && <div className="p-3 bg-green-100 text-green-700 rounded-lg text-sm font-bold text-center">Message sent successfully!</div>}
+                        {error && <div className="p-3 bg-red-100 text-red-700 rounded-lg text-sm font-bold text-center">{error}</div>}
+                        <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="Name" className="w-full p-3 bg-white border border-gray-200 rounded-lg font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4]" required />
+                        <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="Email" className="w-full p-3 bg-white border border-gray-200 rounded-lg font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4]" required />
+                        <input type="text" name="subject" value={form.subject} onChange={handleChange} placeholder="Subject" className="w-full p-3 bg-white border border-gray-200 rounded-lg font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4]" required />
+                        <textarea name="message" value={form.message} onChange={handleChange} placeholder="Message" rows={4} className="w-full p-3 bg-white border border-gray-200 rounded-lg font-[var(--font-sans)] text-sm focus:outline-none focus:border-[#063FF4] resize-none" required></textarea>
+                        
+                        <div className="flex flex-col gap-2 mt-2">
+                          <button type="submit" disabled={loading} className="w-full py-3 bg-[#063FF4] text-white rounded-lg text-xs font-bold tracking-widest uppercase shadow-sm disabled:opacity-50 cursor-pointer">
+                            {loading ? 'SENDING...' : 'SEND MESSAGE'}
+                          </button>
+                            <button type="button" onClick={() => setIsExpanded(false)} className="w-full py-3 bg-gray-200 text-[var(--near-black)] rounded-lg text-xs font-bold tracking-widest uppercase cursor-pointer">
+                            Close
+                          </button>
+                        </div>
+                      </form>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* FOOTER (Mobile) */}
+        <div className="w-full bg-[#063FF4] relative z-30 flex-1 flex flex-col justify-end">
+          <div className="w-full border-t border-white/20 py-8 px-6 text-center flex flex-col items-center gap-4 mt-auto">
+            <div className="font-[var(--font-sans)] text-[10px] font-bold tracking-widest uppercase text-white">
+              FULL-STACK DEVELOPER
+            </div>
+            <div className="font-[var(--font-sans)] text-[10px] font-bold tracking-widest uppercase text-white/80">
+              © 2026 AAYUSH BARIK
+            </div>
+            <button onClick={handleScrollToTop} className="mt-2 px-4 py-2 bg-white text-[var(--near-black)] rounded-full font-[var(--font-sans)] text-[10px] font-bold tracking-widest uppercase flex items-center gap-2 shadow-sm cursor-pointer">
+              RETURN TO TOP <ArrowUp className="w-3 h-3" />
+            </button>
+          </div>
+        </div>
+
       </div>
     </section>
   );
-};
+}
 
-export default Contact;
+function SocialIcon({ Icon, href, label }) {
+  return (
+    <div className="flex items-center gap-3 group">
+      <a href={href} target="_blank" rel="noreferrer" className="w-[40px] h-[40px] bg-white rounded-[10px] flex items-center justify-center text-[var(--near-black)] shadow-sm shrink-0 hover:bg-gray-50 transition-colors cursor-pointer">
+        <Icon className="w-5 h-5" />
+      </a>
+      <span className="font-[var(--font-sans)] text-[15px] font-bold tracking-widest text-white uppercase cursor-default">{label}</span>
+    </div>
+  );
+}
