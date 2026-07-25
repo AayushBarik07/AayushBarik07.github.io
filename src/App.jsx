@@ -9,7 +9,6 @@ import Certifications from './components/Certifications'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
 import { Routes, Route } from 'react-router-dom'
-import Journal from './components/Journal/journal'
 
 function App() {
   // Always start at the top of the page on refresh
@@ -36,7 +35,6 @@ function App() {
               <Contact />
             </>
           } />
-          <Route path="/journal" element={<Journal />} />
         </Routes>
       </main>
     </div>
