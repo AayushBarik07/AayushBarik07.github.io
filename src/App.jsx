@@ -8,6 +8,7 @@ import Projects from './components/Projects'
 import Certifications from './components/Certifications'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
+import CustomCursor from './components/CustomCursor'
 import { Routes, Route } from 'react-router-dom'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden transition-colors duration-300">
+      <CustomCursor />
       <Header />
       <main className="grow">
         <Routes>
