@@ -79,10 +79,10 @@ export default function Home() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="hidden md:flex w-full justify-between items-center px-4 lg:px-8 xl:px-12 2xl:px-16 max-w-[1600px] mx-auto"
           >
-            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 translate-x-32 lg:translate-x-40 xl:translate-x-48">
+            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 translate-x-16 lg:translate-x-24 xl:translate-x-32">
               FULL
             </h1>
-            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 -translate-x-16 lg:-translate-x-24 xl:-translate-x-32">
+            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 -translate-x-8 lg:-translate-x-12 xl:-translate-x-16">
               STACK
             </h1>
           </motion.div>
@@ -94,10 +94,10 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
             className="hidden md:flex w-full justify-between items-center px-4 lg:px-8 xl:px-12 2xl:px-16 max-w-[1600px] mx-auto mt-[-1vw] lg:mt-[-1rem]"
           >
-            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 translate-x-20 lg:translate-x-26 xl:translate-x-32">
+            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 translate-x-12 lg:translate-x-16 xl:translate-x-24">
               DEVE
             </h1>
-            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 -translate-x-4 lg:-translate-x-8 xl:-translate-x-12">
+            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 translate-x-0 lg:-translate-x-4 xl:-translate-x-8">
               LOPER
             </h1>
           </motion.div>
