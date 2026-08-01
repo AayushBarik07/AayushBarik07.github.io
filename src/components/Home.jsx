@@ -82,7 +82,7 @@ export default function Home() {
             <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 translate-x-40 lg:translate-x-48 xl:translate-x-56">
               FULL
             </h1>
-            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 -translate-x-24 lg:-translate-x-32 xl:-translate-x-40">
+            <h1 className="font-[var(--font-display)] font-black text-[9vw] lg:text-[8rem] xl:text-[10rem] leading-[0.85] tracking-tighter text-[#063FF4] uppercase m-0 -translate-x-16 lg:-translate-x-20 xl:-translate-x-28">
               STACK
             </h1>
           </motion.div>
