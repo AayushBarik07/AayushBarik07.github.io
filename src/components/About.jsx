@@ -24,26 +24,11 @@ export default function About() {
   const handleScrollToProjects = () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="about" className="relative w-full h-auto lg:h-[1550px] min-h-[100svh] flex flex-col font-[var(--font-sans)] bg-[#F4F1EB] overflow-hidden pt-[80px] lg:pt-[40px]">
+    <section id="about" className="relative w-full h-auto lg:h-[1550px] min-h-[100svh] flex flex-col font-[var(--font-sans)] bg-[#EAE5DB] overflow-hidden pt-[80px] lg:pt-[40px]">
       
       {/* DESKTOP LAYOUT (lg and above) */}
       <div className="hidden lg:flex w-full h-full justify-center overflow-visible">
         <div className="relative w-[1440px] h-[1500px] transform scale-[0.7] xl:scale-[0.85] 2xl:scale-100 origin-top">
-       
-
-        {/* SECTION INDICATOR */} 
-        <div className="absolute top-[40px] left-1/2 -translate-x-1/2 flex flex-col items-center z-50">
-          <div className="w-[240px] h-[34px] flex items-center justify-center rounded-full border border-[#063FF4] text-[#063FF4] text-[14px] font-semibold tracking-widest uppercase bg-transparent">
-            03 / ABOUT
-          </div>
-          <button 
-            onClick={handleScrollToSkills}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors mt-4"
-          >
-            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
-            <span>BACK TO SKILLS</span>
-          </button>
-        </div>
 
         {/* LEFT HEADING BLOCK */}
         <div className="absolute top-[160px] left-[60px] w-[460px] z-30">
@@ -131,37 +116,12 @@ export default function About() {
           </div>
         </div>
 
-        {/* BOTTOM BUTTON */}
-        <div className="absolute bottom-[40px] left-1/2 -translate-x-1/2 z-40">
-          <button 
-            onClick={handleScrollToProjects}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
-          >
-            <span>SCROLL TO PROJECTS</span>
-            <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
-          </button>
-        </div>
-
         </div>
       </div>
 
       {/* MOBILE LAYOUT (below lg) */}
       <div className="lg:hidden w-full relative z-10 flex flex-col pt-[120px] pb-12">
         
-        {/* Section Indicator */}
-        <div className="flex flex-col items-center gap-3 relative z-20 w-full px-6 mb-12">
-          <div className="px-6 py-1.5 rounded-full border border-[#063FF4] text-[#063FF4] text-xs font-bold tracking-widest uppercase bg-transparent">
-            03 / ABOUT
-          </div>
-          <button 
-            onClick={handleScrollToSkills}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-[#F4F1EB] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors mt-4"
-          >
-            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
-            <span>Back to Skills</span>
-          </button>
-        </div>
-
         {/* Heading Block */}
         <div className="w-full px-6 flex flex-col items-center mb-12 relative z-30">
           <h2 className="font-[var(--font-display)] text-[22vw] text-[#090A0C] font-black leading-[0.85] tracking-tighter m-0 uppercase text-center flex flex-col relative z-20">
@@ -237,16 +197,6 @@ export default function About() {
             <ProcessCard num="04" title="DEVELOP" Icon={Code} />
             <ProcessCard num="05" title="DELIVER" Icon={Rocket} />
           </div>
-        </div>
-
-        <div className="flex justify-center z-40 relative px-6">
-          <button 
-            onClick={handleScrollToProjects}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-[#F4F1EB] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
-          >
-            <span>SCROLL TO PROJECTS</span>
-            <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
-          </button>
         </div>
 
         <div className="absolute bottom-0 left-0 w-full h-[6px] bg-[#063FF4] z-50" />

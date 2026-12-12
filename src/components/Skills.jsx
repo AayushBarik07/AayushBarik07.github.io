@@ -10,27 +10,6 @@ export default function Skills() {
 
   return (
     <section id="skills" className="relative w-full min-h-screen bg-texture-blue pt-24 overflow-hidden">
-      
-      {/* Top Controls */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.5 }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col items-center gap-3 relative z-10 w-full max-w-[1400px] mx-auto px-6 mb-16"
-      >
-        <div className="px-6 py-1.5 rounded-full border border-white text-white text-[10px] font-bold tracking-widest uppercase bg-[var(--electric-blue)]">
-          02 / SKILLS
-        </div>
-        <button 
-          onClick={handleScrollToHome}
-          className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-white text-[var(--near-black)] rounded-full border border-[var(--near-black)] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-gray-100 transition-colors mt-4"
-        >
-          <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
-          <span>Back to Intro</span>
-        </button>
-      </motion.div>
-
       <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
         
         {/* Heading Block */}

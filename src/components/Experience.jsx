@@ -1,8 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Cloud, Layers, Terminal, TrendingUp, Users } from 'lucide-react';
 import { experienceData } from '../data/experience';
 
+const BADGE_ICONS = {
+  cloud: Cloud,
+  layers: Layers,
+  terminal: Terminal,
+  'trending-up': TrendingUp,
+  users: Users,
+};
+
 const TimelineBadge = ({ data, side }) => {
+  const Icon = BADGE_ICONS[data.icon] || Terminal;
   return (
     <motion.div 
       initial={{ opacity: 0, scale: 0.8 }}
@@ -14,24 +24,33 @@ const TimelineBadge = ({ data, side }) => {
       {/* Inner concentric ring */}
       <div className="absolute inset-2 border-[1px] border-[var(--royal-blue)] rounded-full opacity-40 pointer-events-none"></div>
       
-      {/* Top Number */}
-      <span className="absolute top-4 text-[var(--royal-blue)] font-bold text-xs md:text-sm">{data.id}</span>
-      
       {/* Top tick */}
       <div className="absolute top-2 w-[1px] h-[6px] bg-[var(--royal-blue)]"></div>
       {/* Bottom tick */}
       <div className="absolute bottom-2 w-[1px] h-[6px] bg-[var(--royal-blue)]"></div>
 
-      {/* Initials */}
-      <span className="font-display text-5xl md:text-7xl text-[var(--near-black)] tracking-tight mt-1 md:mt-2">{data.initials}</span>
-      
-      {/* Org Name */}
-      <span className="text-[var(--royal-blue)] text-[9px] md:text-[10px] font-bold uppercase tracking-widest mt-1">{data.organization}</span>
+      {/* Company Logo / Icon & Org Name */}
+      <div className="flex flex-col items-center -mt-2 md:-mt-3 mb-4 md:mb-5">
+        {data.logo ? (
+          <div className={`w-14 h-14 md:w-[72px] md:h-[72px] rounded-full overflow-hidden ${data.logoBg || 'bg-white'} border border-[rgba(6,63,244,0.2)] shadow-sm flex items-center justify-center p-1.5 md:p-2`}>
+            <img
+              src={data.logo}
+              alt={data.company}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        ) : (
+          <div className="w-14 h-14 md:w-[72px] md:h-[72px] rounded-full bg-[rgba(6,63,244,0.08)] border border-[rgba(6,63,244,0.2)] flex items-center justify-center">
+            <Icon className="w-7 h-7 md:w-9 md:h-9 text-[var(--near-black)] stroke-[2.1]" />
+          </div>
+        )}
+        <span className="text-[var(--royal-blue)] text-[8px] md:text-[9px] font-bold uppercase tracking-widest mt-1.5">{data.organization}</span>
+      </div>
       
       {/* Curved Date using SVG textPath */}
       <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 170 170">
-        <path id={`curve-${data.id}`} d="M 25,85 A 60,60 0 0,0 145,85" fill="transparent" />
-        <text className="text-[8px] md:text-[9px] fill-[var(--royal-blue)] font-sans font-bold uppercase tracking-[0.2em]" textAnchor="middle">
+        <path id={`curve-${data.id}`} d="M 21,85 A 64,64 0 0,0 149,85" fill="transparent" />
+        <text className="text-[7.5px] md:text-[8px] fill-[var(--royal-blue)] font-sans font-bold uppercase tracking-[0.16em]" textAnchor="middle">
           <textPath href={`#curve-${data.id}`} startOffset="50%">
             {data.date}
           </textPath>
@@ -63,7 +82,7 @@ const ExperienceContent = ({ data, align = 'left' }) => {
       <div className="relative z-10 w-full mt-10 md:mt-16">
         {data.category && <div className="text-[10px] md:text-xs font-sans font-bold uppercase tracking-widest mb-2 opacity-80">{data.category}</div>}
         
-        {data.id === "03" ? (
+        {data.category === "LEADERSHIP" ? (
           <div className="bg-[#111] text-[var(--primary-cream)] font-display text-2xl md:text-3xl uppercase px-4 py-1.5 inline-block mb-2 tracking-wide">
             {data.role}
           </div>
@@ -73,7 +92,7 @@ const ExperienceContent = ({ data, align = 'left' }) => {
 
         <div className={`font-sans font-bold text-[10px] md:text-[11px] opacity-90 mb-8 uppercase leading-[1.6] tracking-wide ${isRight ? 'md:text-left' : 'md:text-right'} text-left`}>
           <div className="mb-0.5">{data.company}</div>
-          <div>{data.date} / {data.location}</div>
+          <div>{data.date}{data.location ? ` / ${data.location}` : ''}</div>
         </div>
 
         {data.highlight && (
@@ -116,67 +135,74 @@ export default function Experience() {
         {/* Central Vertical Timeline (Desktop only) */}
         <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[rgba(242,235,221,0.4)] z-0"></div>
 
-        {/* Row 1 */}
-        <div className="flex flex-col justify-start pb-8 md:pb-32 z-10 px-4 md:px-0">
-          <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.6 }}
-            className="font-display text-[clamp(3.5rem,6vw,7.5rem)] leading-[0.9] tracking-[-0.02em]"
-          >
-            EXPERIENCE<br/>& LEADERSHIP
-          </motion.h2>
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="font-serif italic text-2xl md:text-3xl mt-4 border-b border-[rgba(242,235,221,0.3)] pb-4 inline-block md:w-[180px] w-auto opacity-90"
-          >
-            the work behind the work
-          </motion.div>
-        </div>
-        
-        <div className="relative flex justify-center z-10 md:pt-12">
-          <TimelineBadge data={experienceData[0]} side="right" />
-        </div>
+        {experienceData.map((item, index) => {
+          const isFirst = index === 0;
+          const isLast = index === experienceData.length - 1;
 
-        <div className="flex flex-col justify-start md:pt-12 pb-8 md:pb-32 relative">
-           <ExperienceContent data={experienceData[0]} align="right" />
-        </div>
+          if (isFirst) {
+            return (
+              <React.Fragment key={item.id}>
+                <div className="flex flex-col justify-start pb-8 md:pb-32 z-10 px-4 md:px-0">
+                  <motion.h2
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.5 }}
+                    transition={{ duration: 0.6 }}
+                    className="font-display text-[clamp(3.5rem,6vw,7.5rem)] leading-[0.9] tracking-[-0.02em]"
+                  >
+                    EXPERIENCE<br />& LEADERSHIP
+                  </motion.h2>
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ delay: 0.3, duration: 0.8 }}
+                    className="font-serif italic text-2xl md:text-3xl mt-4 border-b border-[rgba(242,235,221,0.3)] pb-4 inline-block md:w-[180px] w-auto opacity-90"
+                  >
+                    the work behind the work
+                  </motion.div>
+                </div>
 
-        {/* Row 2 */}
-        <div className="order-5 md:order-none flex flex-col justify-start pb-8 md:pb-32 relative text-right items-end">
-           <ExperienceContent data={experienceData[1]} align="left" />
-        </div>
+                <div className="relative flex justify-center z-10 md:pt-12">
+                  <TimelineBadge data={item} side="right" />
+                </div>
 
-        <div className="order-4 md:order-none relative flex justify-center z-10">
-          <TimelineBadge data={experienceData[1]} side="left" />
-        </div>
+                <div className="flex flex-col justify-start md:pt-12 pb-8 md:pb-32 relative">
+                  <ExperienceContent data={item} align="right" />
+                </div>
+              </React.Fragment>
+            );
+          }
 
-        <div className="hidden md:block"></div> {/* empty right */}
+          if (item.side === 'left') {
+            return (
+              <div key={item.id} className="flex flex-col md:contents">
+                <div className="order-2 md:order-none flex flex-col justify-start pb-8 md:pb-32 relative text-right items-end">
+                  <ExperienceContent data={item} align="left" />
+                </div>
 
-        {/* Row 3 */}
-        <div className="hidden md:block"></div> {/* empty left */}
+                <div className={`order-1 md:order-none relative flex justify-center z-10 ${isLast ? 'md:pb-32' : ''}`}>
+                  <TimelineBadge data={item} side="left" />
+                </div>
 
-        <div className="order-6 md:order-none relative flex justify-center z-10 md:pb-32">
-          <TimelineBadge data={experienceData[2]} side="right" />
-        </div>
+                <div className="hidden md:block"></div>
+              </div>
+            );
+          }
 
-        <div className="order-7 md:order-none flex flex-col justify-start pb-8 md:pb-32 relative">
-           <ExperienceContent data={experienceData[2]} align="right" />
-        </div>
+          return (
+            <div key={item.id} className="flex flex-col md:contents">
+              <div className="hidden md:block"></div>
 
-        {/* Scroll Button placed exactly at the end of the vertical line */}
-        <div className="absolute bottom-[-19px] md:bottom-0 left-1/2 -translate-x-1/2 md:translate-y-1/2 z-20 flex">
-          <button 
-            onClick={handleScrollToContact}
-            className="group flex items-center justify-center gap-2 w-[240px] h-[38px] bg-white text-[#063FF4] rounded-full border border-white text-[10px] font-bold uppercase tracking-widest cursor-pointer hover:scale-105 hover:shadow-[0_10px_20px_rgba(255,255,255,0.15)] transition-all duration-300 shadow-lg"
-          >
-            <span>SCROLL TO CONTACT</span>
-            <span className="group-hover:translate-y-1 transition-transform">↓</span>
-          </button>
-        </div>
+              <div className={`relative flex justify-center z-10 ${isLast ? 'md:pb-32' : ''}`}>
+                <TimelineBadge data={item} side="right" />
+              </div>
+
+              <div className="flex flex-col justify-start pb-8 md:pb-32 relative">
+                <ExperienceContent data={item} align="right" />
+              </div>
+            </div>
+          );
+        })}
       </div>
 
     </section>

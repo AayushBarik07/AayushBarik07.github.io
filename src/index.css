@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -6,7 +6,7 @@
   --color-electric-blue: #0A39F5;
   --color-blue-highlight: #1247F5;
   --color-navy-blue: #051B78;
-  --color-off-white: #F4F1EB;
+  --color-off-white: #EAE5DB;
   --color-pure-white: #FFFFFF;
   --color-near-black: #090A0C;
   --color-medium-grey: #686868;
@@ -15,17 +15,17 @@
   --color-royal-blue: #063AA8;
   --color-primary-cream: #F2EBDD;
   
-  --font-display: 'Anton', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Plus Jakarta Sans', sans-serif;
 }
 
 :root {
   --electric-blue: #0A39F5;
   --blue-highlight: #1247F5;
   --navy-blue: #051B78;
-  --off-white: #F4F1EB;
+  --off-white: #EAE5DB;
   --pure-white: #FFFFFF;
   --near-black: #090A0C;
   --medium-grey: #686868;
@@ -38,7 +38,10 @@
 body {
   background-color: var(--off-white);
   color: var(--near-black);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   margin: 0;
   overflow-x: hidden;
   scroll-behavior: smooth;

@@ -87,33 +87,12 @@ export default function Certifications() {
   const handleScrollToExperience = () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="certifications" className="relative w-full h-auto min-h-[100svh] flex flex-col font-[var(--font-sans)] bg-[#F4F1EB] overflow-x-hidden overflow-y-visible">
+    <section id="certifications" className="relative w-full h-auto min-h-[100svh] flex flex-col font-[var(--font-sans)] bg-[#EAE5DB] overflow-x-hidden overflow-y-visible">
       
       {/* Subtle Paper Noise Background */}
       {/* <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-multiply z-0" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} /> */}
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto flex flex-col pt-[28px] px-[20px] lg:px-[80px]">
-        
-        {/* TOP CONTROLS */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
-          className="w-full flex flex-col items-center mb-[40px] lg:mb-[60px]"
-        >
-          <div className="w-[240px] h-[34px] flex items-center justify-center rounded-full border border-[#063FF4] text-[#063FF4] text-[14px] font-semibold tracking-widest uppercase bg-transparent">
-            05 / CERTIFICATIONS
-          </div>
-          <button 
-            onClick={handleScrollToProjects}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-[#063FF4] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors mt-4"
-          >
-            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
-            <span>BACK TO PROJECTS</span>
-          </button>
-        </motion.div>
-
         {/* HEADER AREA */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -318,24 +297,6 @@ export default function Certifications() {
             </button>
           ))}
         </motion.div>
-
-        {/* SCROLL BUTTON ROW */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.5 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="w-full flex justify-center mt-[40px] lg:mt-[60px] mb-[40px] lg:mb-[60px]"
-        >
-          <button 
-            onClick={handleScrollToExperience}
-            className="group flex items-center justify-center gap-2 w-[240px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
-          >
-            <span>SCROLL TO EXPERIENCE</span>
-            <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
-          </button>
-        </motion.div>
-
       </div>
 
       {/* FULLSCREEN MODAL */}

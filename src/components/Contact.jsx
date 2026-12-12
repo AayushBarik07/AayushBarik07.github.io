@@ -48,7 +48,7 @@ export default function Contact() {
   };
 
   const handleCopy = () => {
-    navigator.clipboard.writeText('superbsup45@gmail.com');
+    navigator.clipboard.writeText('aayushbarik95@gmail.com');
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
   };
@@ -67,7 +67,7 @@ export default function Contact() {
       <div className="hidden lg:flex w-full h-full flex-col relative flex-1">
         
         {/* ABSOLUTE BACKGROUNDS */}
-        <div className="absolute top-0 left-0 w-full h-[472px] bg-[#F4F1EB] z-0">
+        <div className="absolute top-0 left-0 w-full h-[472px] bg-[#EAE5DB] z-0">
           {/* Subtle Paper Noise */}
           {/* <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-multiply" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} /> */}
         </div>
@@ -90,27 +90,6 @@ export default function Contact() {
             AAYUSH<span className="w-2 h-2 bg-[#063FF4] rounded-full mb-1 ml-0.5"></span>
           </h1>
         </div> */}
-
-
-        {/* SECTION PILLS (Absolute) */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
-          className="absolute top-[40px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-50"
-        >
-          <div className="w-[260px] h-[36px] flex items-center justify-center rounded-full border border-[#063FF4] text-[#063FF4] text-xs font-bold tracking-[0.15em] uppercase bg-transparent">
-            06 / CONTACT
-          </div>
-          <button 
-            onClick={handleScrollToCertifications}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors mt-4"
-          >
-            <ArrowUp className="w-3 h-3 group-hover:-translate-y-1 transition-transform" />
-            <span>BACK TO CERTIFICATIONS</span>
-          </button>
-        </motion.div>
 
         {/* SUPPORTING LINES (Absolute) */}
         <div className="absolute top-[173px] w-full text-center z-20">
@@ -179,7 +158,7 @@ export default function Contact() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-[var(--font-sans)] text-[15px] font-bold tracking-widest text-white">superbsup45@gmail.com</span>
+                    <span className="font-[var(--font-sans)] text-[15px] font-bold tracking-widest text-white">aayushbarik95@gmail.com</span>
                     <button 
                       onClick={handleCopy}
                       className="flex items-center justify-center px-2 py-0.5 border border-white rounded-[6px] text-[10px] font-bold text-white uppercase tracking-wider hover:bg-white hover:text-[#063FF4] transition-colors"
@@ -264,7 +243,7 @@ export default function Contact() {
                       <div className="font-[var(--font-sans)] text-[16px] text-gray-500 mb-[32px] capitalize">
                         Name <span className="px-1 text-gray-400">•</span> Email <span className="px-1 text-gray-400">•</span> Subject <span className="px-1 text-gray-400">•</span> Message
                       </div>
-                      <a href="mailto:superbsup45@gmail.com" className="font-[var(--font-sans)] text-[16px] font-bold tracking-wider uppercase text-[#063FF4] flex items-center gap-1 w-max hover:underline" onClick={e => e.stopPropagation()}>
+                      <a href="mailto:aayushbarik95@gmail.com" className="font-[var(--font-sans)] text-[16px] font-bold tracking-wider uppercase text-[#063FF4] flex items-center gap-1 w-max hover:underline" onClick={e => e.stopPropagation()}>
                         EMAIL ME DIRECTLY <ArrowUpRight className="w-4 h-4" />
                       </a>
                     </motion.div>
@@ -330,7 +309,7 @@ export default function Contact() {
       <div className="lg:hidden w-full relative z-10 flex flex-col flex-1">
         
         {/* UPPER OFF-WHITE AREA (Mobile) */}
-        <div className="relative w-full bg-[#F4F1EB] pt-24 pb-20 z-10 flex flex-col items-center overflow-hidden">
+        <div className="relative w-full bg-[#EAE5DB] pt-24 pb-20 z-10 flex flex-col items-center overflow-hidden">
           
           <div className="flex flex-col items-center gap-3 relative z-20 w-full px-6 mb-8">
             <div className="px-6 py-1.5 rounded-full border border-[#063FF4] text-[#063FF4] text-[10px] font-bold tracking-widest uppercase bg-transparent">
@@ -404,7 +383,7 @@ export default function Contact() {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col items-start gap-1">
-                    <span className="font-[var(--font-sans)] text-xs font-bold text-white">superbsup45@gmail.com</span>
+                    <span className="font-[var(--font-sans)] text-xs font-bold text-white">aayushbarik95@gmail.com</span>
                     <button 
                       onClick={handleCopy}
                       className="flex items-center justify-center px-2 py-0.5 border border-white rounded-[6px] text-[9px] font-bold text-white uppercase"
@@ -479,7 +458,7 @@ export default function Contact() {
                       <div className="font-[var(--font-sans)] text-xs text-gray-500 mb-6 capitalize leading-relaxed">
                         Name • Email • Subject • Message
                       </div>
-                      <a href="mailto:superbsup45@gmail.com" className="font-[var(--font-sans)] text-[10px] font-bold tracking-wider uppercase text-[#063FF4] flex items-center gap-1 w-max" onClick={e => e.stopPropagation()}>
+                      <a href="mailto:aayushbarik95@gmail.com" className="font-[var(--font-sans)] text-[10px] font-bold tracking-wider uppercase text-[#063FF4] flex items-center gap-1 w-max" onClick={e => e.stopPropagation()}>
                         EMAIL ME DIRECTLY <ArrowUpRight className="w-3 h-3" />
                       </a>
                     </motion.div>

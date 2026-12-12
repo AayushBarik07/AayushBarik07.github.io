@@ -18,7 +18,7 @@ export default function Home() {
   };
 
   return (
-    <section id="home" className="relative w-full h-auto md:h-[100vh] min-h-[100svh] bg-[#F4F1EB] overflow-x-hidden flex flex-col justify-between">
+    <section id="home" className="relative w-full h-auto md:h-[100vh] min-h-[100svh] bg-[#EAE5DB] overflow-x-hidden flex flex-col justify-between">
       
       {/* Top Availability Pill */}
       <motion.div 
@@ -182,7 +182,7 @@ export default function Home() {
           onClick={handleScrollToSkills}
           className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-[#F4F1EB] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
         >
-          <span>Scroll to Skills</span>
+          <span>Scroll to Know more</span>
           <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
         </button>
       </motion.div>
@@ -213,7 +213,7 @@ export default function Home() {
             onClick={handleScrollToSkills}
             className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-[#063FF4] text-white rounded-full border border-[#F4F1EB] text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:bg-blue-700 transition-colors"
           >
-            <span>SCROLL TO SKILLS</span>
+            <span>SCROLL TO KNOW ABOUT ME</span>
             <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
           </button>
         </div>
