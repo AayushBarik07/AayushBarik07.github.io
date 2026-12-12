@@ -130,7 +130,7 @@ export default function Experience() {
     <section id="experience" className="relative w-full h-auto min-h-[100svh] bg-[#063FF4] overflow-hidden py-10 md:py-16 text-[var(--primary-cream)]">
       
       {/* Main Grid Area */}
-      <div className="relative w-full max-w-[1400px] mx-auto px-4 md:px-12 flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] md:gap-x-12 lg:gap-x-20">
+      <div className="relative w-full max-w-[1400px] mx-auto px-4 md:px-12 flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-12 lg:gap-x-20">
         
         {/* Central Vertical Timeline (Desktop only) */}
         <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[rgba(242,235,221,0.4)] z-0"></div>
@@ -148,7 +148,7 @@ export default function Experience() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, amount: 0.5 }}
                     transition={{ duration: 0.6 }}
-                    className="font-display text-[clamp(3.5rem,6vw,7.5rem)] leading-[0.9] tracking-[-0.02em]"
+                    className="font-display font-black text-[clamp(2.5rem,4.5vw,4.75rem)] leading-[0.95] tracking-[-0.02em]"
                   >
                     EXPERIENCE<br />& LEADERSHIP
                   </motion.h2>
