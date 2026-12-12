@@ -67,13 +67,13 @@ export default function Contact() {
       <div className="hidden lg:flex w-full h-full flex-col relative flex-1">
         
         {/* ABSOLUTE BACKGROUNDS */}
-        <div className="absolute top-0 left-0 w-full h-[472px] bg-[#EAE5DB] z-0">
+        <div className="absolute top-0 left-0 w-full h-[417px] bg-[#EAE5DB] z-0">
           {/* Subtle Paper Noise */}
           {/* <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-multiply" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} /> */}
         </div>
 
         {/* LOWER ELECTRIC BLUE AREA BACKGROUND */}
-        <div className="absolute top-[472px] left-0 w-full bottom-0 z-0 pointer-events-none">
+        <div className="absolute top-[417px] left-0 w-full bottom-0 z-0 pointer-events-none">
           {/* Subtle Blueprint Grid */}
           <div className="absolute inset-0 border-t border-white/10" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
           {/* Background Oversized AAYUSH */}
@@ -92,36 +92,34 @@ export default function Contact() {
         </div> */}
 
         {/* SUPPORTING LINES (Absolute) */}
-        <div className="absolute top-[173px] w-full text-center z-20">
-          <p className="font-[var(--font-sans)] text-[18px] text-[var(--medium-grey)] font-medium tracking-widest uppercase">
+        <div className="absolute top-[97px] left-[90px] flex flex-col items-start gap-2 z-20">
+          <p className="font-[var(--font-sans)] text-[17px] text-[var(--medium-grey)] font-medium tracking-widest uppercase leading-snug m-0">
             MEANINGFUL PRODUCTS START WITH A CONVERSATION <span className="text-[#063FF4] ml-2">✶</span>
           </p>
-        </div>
-        <div className="absolute top-[211px] w-full text-center z-20">
-          <p className="font-[var(--font-sans)] text-[18px] text-[var(--medium-grey)] font-medium tracking-widest uppercase">
+          <p className="font-[var(--font-sans)] text-[17px] text-[var(--medium-grey)] font-medium tracking-widest uppercase leading-snug m-0">
             FULL-STACK COLLABORATION • IDEAS TO REALITY <span className="text-[#063FF4] ml-2">✶</span>
           </p>
         </div>
 
         {/* TAGLINE (Absolute) */}
-        <div className="absolute top-[235px] left-[90px] z-20">
+        <div className="absolute top-[180px] left-[90px] z-20">
           <span className="font-[var(--font-serif)] italic text-[29px] text-[var(--near-black)] font-normal">
             let's build something useful
           </span>
         </div>
 
         {/* BLUE CIRCLE (Absolute) */}
-        <div className="absolute top-[138px] right-[185px] w-[280px] h-[280px] bg-[#063FF4] rounded-full z-10" />
+        <div className="absolute top-[83px] right-[185px] w-[280px] h-[280px] bg-[#063FF4] rounded-full z-10" />
 
         {/* GIANT CONTACT TEXT (Absolute) */}
-        <div className="absolute top-[310px] w-full text-center z-20 pointer-events-none flex justify-center">
+        <div className="absolute top-[255px] w-full text-center z-20 pointer-events-none flex justify-center">
           <h1 className="font-[var(--font-display)] font-black text-[270px] leading-[0.82] text-[var(--near-black)] tracking-tighter m-0 whitespace-nowrap">
             CONTACT
           </h1>
         </div>
 
         {/* PORTRAIT (Absolute) */}
-        <div className="absolute top-[418px] left-[46%] -translate-x-1/2 z-30 pointer-events-none">
+        <div className="absolute top-[363px] left-[46%] -translate-x-1/2 z-30 pointer-events-none">
           <img 
             src={profileImage} 
             alt="Aayush Barik" 
@@ -130,7 +128,7 @@ export default function Contact() {
         </div>
 
         {/* RELATIVE FLOWING CONTENT */}
-        <div className="relative z-40 w-full flex flex-col pt-[590px] flex-1">
+        <div className="relative z-40 w-full flex flex-col pt-[535px] flex-1">
           <div className="w-full flex justify-between px-[85px]">
             
             {/* Left Social Block */}

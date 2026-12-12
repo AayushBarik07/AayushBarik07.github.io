@@ -1174,22 +1174,6 @@ export default function Projects() {
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       )}
 
-      {/* SCROLL TO CERTIFICATIONS BUTTON */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.5 }}
-        transition={{ duration: 0.6 }}
-        className="w-full flex justify-center mt-16 pb-8 relative z-40"
-      >
-        <button 
-          onClick={handleScrollToCertifications}
-          className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-white text-[#063FF4] rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:scale-105 hover:shadow-[0_10px_20px_rgba(255,255,255,0.15)] transition-all duration-300"
-        >
-          <span>SCROLL TO CERTIFICATIONS</span>
-          <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
-        </button>
-      </motion.div>
     </section>
   );
 }

@@ -53,17 +53,6 @@ export default function Skills() {
 
       {/* Coding Profiles Section */}
       <div className="w-full relative z-10 bg-[#041243] border-t border-white/20 pt-20 pb-16 px-6 md:px-12 mt-12 md:mt-24">
-        
-        {/* Scroll to Profiles Button (Overlaps boundary) */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <div 
-            onClick={handleScrollToAbout}
-            className="group flex items-center justify-center gap-2 w-[220px] h-[38px] bg-white text-[var(--electric-blue)] rounded-full border border-white text-[10px] font-bold uppercase tracking-widest shadow-lg cursor-pointer hover:scale-105 hover:shadow-[0_10px_20px_rgba(255,255,255,0.15)] transition-all duration-300"
-          >
-            <span>Scroll to About</span>
-            <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
-          </div>
-        </div>
 
         <div className="w-full max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
           <motion.div 
