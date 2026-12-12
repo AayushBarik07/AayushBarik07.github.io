@@ -1083,7 +1083,7 @@ It allows users to send messages to an AI assistant and receive intelligent resp
 ];
 
 export default function Projects() {
-  const [pinnedRepos, setPinnedRepos] = useState([]);
+  const [pinnedRepos, setPinnedRepos] = useState(fallbackProjects);
   const [loading, setLoading] = useState(true);
   const [gridRevealed, setGridRevealed] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -1091,10 +1091,32 @@ export default function Projects() {
   const handleScrollToCertifications = () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' });
 
   useEffect(() => {
-    // API call removed to prevent 401 errors.
-    // We are now using the pre-extracted actual GitHub data securely bundled with the app.
-    setPinnedRepos(fallbackProjects);
-    setLoading(false);
+    let isMounted = true;
+
+    const loadPinnedProjects = async () => {
+      try {
+        const res = await fetch('/api/pinned');
+        if (!res.ok) {
+          return;
+        }
+        const data = await res.json();
+        if (isMounted && Array.isArray(data?.repos) && data.repos.length > 0) {
+          setPinnedRepos(data.repos.map(toShowcaseProject));
+        }
+      } catch (err) {
+        console.error('Failed to fetch pinned GitHub projects, using fallback:', err);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadPinnedProjects();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (

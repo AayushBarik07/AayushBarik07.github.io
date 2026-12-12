@@ -80,6 +80,10 @@ export default async function handler(req, res) {
       return sendJson(res, 500, data);
     }
 
+    if (typeof res.setHeader === 'function') {
+      res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+    }
+
     return sendJson(res, 200, data);
   } catch (error) {
     console.error('Error fetching pinned repos:', error);
