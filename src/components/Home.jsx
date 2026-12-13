@@ -17,6 +17,25 @@ export default function Home() {
     document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleDownloadResume = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch(resumeFile);
+      if (!response.ok) throw new Error('Failed to fetch resume');
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = 'Resume_Aayush_Barik.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch {
+      window.open('/Resume_Aayush_Barik.pdf', '_blank', 'noopener,noreferrer');
+    }
+  };
+
   return (
     <section id="home" className="relative w-full h-auto md:h-[100vh] min-h-[100svh] bg-[#EAE5DB] overflow-x-hidden flex flex-col justify-between">
       
@@ -151,6 +170,7 @@ export default function Home() {
         <a 
           href={resumeFile}
           download="Resume_Aayush_Barik.pdf"
+          onClick={handleDownloadResume}
           className="group flex items-center justify-center px-10 py-4 bg-transparent border-2 border-white/80 hover:bg-white hover:text-black text-white rounded-full text-xs font-bold tracking-[0.15em] uppercase transition-all no-underline cursor-pointer"
         >
           <span>Download Resume</span>
@@ -201,6 +221,7 @@ export default function Home() {
           <a 
             href={resumeFile}
             download="Resume_Aayush_Barik.pdf"
+            onClick={handleDownloadResume}
             className="w-full py-4 bg-[#1A1A1A] text-white rounded-full text-xs font-bold tracking-[0.15em] uppercase flex items-center justify-center shadow-lg no-underline cursor-pointer"
           >
             DOWNLOAD RESUME
