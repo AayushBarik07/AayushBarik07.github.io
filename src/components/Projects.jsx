@@ -1095,7 +1095,7 @@ export default function Projects() {
 
     const loadPinnedProjects = async () => {
       try {
-        const res = await fetch('/api/pinned');
+        const res = await fetch('https://aayush-barik-portfolio.vercel.app/api/pinned');
         if (!res.ok) {
           return;
         }
