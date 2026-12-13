@@ -4,6 +4,8 @@ const CATEGORY_STYLES = {
   language: 'bg-[#EAE5DB] text-[#090A0C] border-[#D5CFC3]',
   frontend: 'bg-[#C7D7FE] text-[#051B78] border-[#A4BCFD]',
   backend: 'bg-[#051B78] text-[#F2EBDD] border-white/25',
+  cloud: 'bg-white text-[#063FF4] border-[#DBEAFE]',
+  testing: 'bg-[#1E293B] text-[#F2EBDD] border-white/20',
   tool: 'bg-[#090A0C] text-[#EAE5DB] border-white/20',
 };
 

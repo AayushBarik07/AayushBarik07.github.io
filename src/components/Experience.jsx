@@ -74,7 +74,7 @@ const ExperienceContent = ({ data, align = 'left' }) => {
       className={`relative flex flex-col w-full max-w-[500px] text-[var(--primary-cream)] ${isRight ? 'md:text-left md:items-start' : 'md:text-right md:items-end'} text-left items-start mt-2 md:mt-0 mb-12 md:mb-0 px-4 md:px-0 mx-auto md:mx-0 z-10`}
     >
       {/* Outlined Year */}
-      <div className={`absolute top-[-30px] md:top-[-50px] ${isRight ? 'md:left-0' : 'md:right-0'} left-4 font-display text-6xl md:text-[80px] text-transparent leading-none select-none opacity-50 md:opacity-100 z-0`}
+      <div className={`absolute top-[-30px] md:top-[-50px] ${isRight ? 'md:left-0' : 'md:right-0'} left-4 font-display font-black text-6xl md:text-[80px] text-transparent leading-none select-none opacity-50 md:opacity-100 z-0`}
            style={{ WebkitTextStroke: '1.5px rgba(242, 235, 221, 0.22)' }}>
         {data.year}
       </div>
@@ -82,13 +82,7 @@ const ExperienceContent = ({ data, align = 'left' }) => {
       <div className="relative z-10 w-full mt-10 md:mt-16">
         {data.category && <div className="text-[10px] md:text-xs font-sans font-bold uppercase tracking-widest mb-2 opacity-80">{data.category}</div>}
         
-        {data.category === "LEADERSHIP" ? (
-          <div className="bg-[#111] text-[var(--primary-cream)] font-display text-2xl md:text-3xl uppercase px-4 py-1.5 inline-block mb-2 tracking-wide">
-            {data.role}
-          </div>
-        ) : (
-          <h3 className="font-display text-3xl md:text-4xl uppercase tracking-wide mb-2 leading-none">{data.role}</h3>
-        )}
+        <h3 className="font-display font-extrabold text-3xl md:text-4xl uppercase tracking-wide mb-2 leading-none">{data.role}</h3>
 
         <div className={`font-sans font-bold text-[10px] md:text-[11px] opacity-90 mb-8 uppercase leading-[1.6] tracking-wide ${isRight ? 'md:text-left' : 'md:text-right'} text-left`}>
           <div className="mb-0.5">{data.company}</div>

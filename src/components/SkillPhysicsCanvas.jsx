@@ -180,7 +180,7 @@ export default function SkillPhysicsCanvas() {
     <div 
       ref={containerRef}
       className="w-full relative overflow-hidden"
-      style={{ height: 'max(600px, 60vh)' }}
+      style={{ height: 'clamp(380px, 42vh, 460px)' }}
     >
       {/* Fallback for reduced motion can be handled by wrapping this in a media query or separate logic. 
           For now, we place the bubbles out of view initially. */}

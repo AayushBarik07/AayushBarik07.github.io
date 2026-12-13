@@ -2,6 +2,7 @@ import ewbLogo from '../assets/Insternships/EWB.png';
 import zaalimaLogo from '../assets/Insternships/Zaalima.png';
 import yugaYatraLogo from '../assets/Insternships/YugaYatra.png';
 import bluestockLogo from '../assets/Insternships/Bluestock.png';
+import techwizLogo from '../assets/Insternships/download.jpg';
 
 export const experienceData = [
   {
@@ -106,7 +107,8 @@ export const experienceData = [
   {
     id: "05",
     year: "2023–25",
-    icon: "users",
+    logo: techwizLogo,
+    logoBg: "bg-white",
     organization: "TECHWIZ",
     category: "LEADERSHIP",
     role: "PRESIDENT — TECHWIZ",

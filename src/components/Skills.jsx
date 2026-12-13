@@ -18,7 +18,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.5 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8"
+          className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 md:mb-6 gap-8"
         >
           <div className="relative z-10">
             <h2 className="font-[var(--font-display)] font-black text-[clamp(3.5rem,6vw,7.5rem)] text-white leading-[0.85] tracking-tighter uppercase m-0 drop-shadow-sm">
@@ -44,7 +44,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="w-full relative mt-10 md:mt-0"
+          className="w-full relative mt-4 md:mt-0"
         >
           <SkillPhysicsCanvas />
         </motion.div>
@@ -52,7 +52,7 @@ export default function Skills() {
       </div>
 
       {/* Coding Profiles Section */}
-      <div className="w-full relative z-10 bg-[#041243] border-t border-white/20 pt-20 pb-16 px-6 md:px-12 mt-12 md:mt-24">
+      <div className="w-full relative z-10 bg-[#041243] border-t border-white/20 pt-20 pb-16 px-6 md:px-12 mt-6 md:mt-10">
 
         <div className="w-full max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
           <motion.div 

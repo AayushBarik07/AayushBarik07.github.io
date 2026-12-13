@@ -2,16 +2,57 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react';
 
-import cert1 from '../assets/Certifications/Adobe cert-1.png';
 import cert2 from '../assets/Certifications/AWS Solution Architecture Job Simulation-1.png';
 import cert3 from '../assets/Certifications/Certificate_ Feed FLow-1.png';
 import cert4 from '../assets/Certifications/Hack2skill-Certificate.png';
-import cert5 from '../assets/Certifications/HackVega Cert.png';
-import cert6 from '../assets/Certifications/iCAT Cert-1.png';
+import certAzureAi from '../assets/Certifications/CertificateOfCompletion_Microsoft Azure AI Essentials Professional Certificate by Microsoft and LinkedIn_page-0001.jpg';
+import certGoogleFest from '../assets/Certifications/Google Fest Stall-Award.jpeg';
+import certMcKinsey from '../assets/Certifications/McKinsey.org Forward Certificate_page-0001.jpg';
+import certAwsGenAi from '../assets/Certifications/aws-educate-introduction-to-generative-ai-training- (1).png';
 
 const certs = [
   {
     id: 1,
+    category: 'AI • CERTIFICATION',
+    title: 'Microsoft Azure AI Essentials',
+    subtitle: 'Professional Certificate',
+    issuedBy: 'Microsoft × LinkedIn',
+    recipient: 'Aayush Barik',
+    img: certAzureAi,
+    url: '#'
+  },
+  {
+    id: 2,
+    category: 'AWARD • CREATIVITY',
+    title: 'Google Top Fest Stall Creator',
+    subtitle: 'Build Your Fest Stall Edition',
+    issuedBy: 'Google Student Ambassador Program',
+    recipient: 'Aayush Barik',
+    img: certGoogleFest,
+    url: '#'
+  },
+  {
+    id: 3,
+    category: 'LEADERSHIP • PROGRAM',
+    title: 'McKinsey.org Forward Program',
+    subtitle: 'Certificate of Completion',
+    issuedBy: 'McKinsey.org',
+    recipient: 'Aayush Barik',
+    img: certMcKinsey,
+    url: '#'
+  },
+  {
+    id: 4,
+    category: 'CLOUD • AI BADGE',
+    title: 'AWS Educate Generative AI',
+    subtitle: 'Introduction to Generative AI',
+    issuedBy: 'Amazon Web Services',
+    recipient: 'Aayush Barik',
+    img: certAwsGenAi,
+    url: '#'
+  },
+  {
+    id: 5,
     category: 'CLOUD • SIMULATION',
     title: 'AWS Job Simulation',
     subtitle: 'Solutions Architecture',
@@ -21,27 +62,7 @@ const certs = [
     url: '#'
   },
   {
-    id: 2,
-    category: 'HACKATHON • PARTICIPATION',
-    title: 'Adobe India Hackathon',
-    subtitle: 'Certificate of Participation',
-    issuedBy: 'Adobe × Unstop',
-    recipient: 'Aayush Barik',
-    img: cert1,
-    url: '#'
-  },
-  {
-    id: 3,
-    category: 'HACKATHON • MERIT',
-    title: 'HackVega Certificate of Merit',
-    subtitle: 'Winner / Finalist',
-    issuedBy: 'HackVega',
-    recipient: 'Aayush Barik',
-    img: cert5,
-    url: '#'
-  },
-  {
-    id: 4,
+    id: 6,
     category: 'HACKATHON • ACHIEVEMENT',
     title: 'FeedFlow Hackathon',
     subtitle: 'Certificate of Appreciation',
@@ -51,7 +72,7 @@ const certs = [
     url: '#'
   },
   {
-    id: 5,
+    id: 7,
     category: 'CHALLENGES • PARTICIPATION',
     title: 'GDG Solution Challenge',
     subtitle: 'Certificate of Participation',
@@ -59,23 +80,14 @@ const certs = [
     recipient: 'Aayush Barik',
     img: cert4,
     url: '#'
-  },
-  {
-    id: 6,
-    category: 'APTITUDE • TEST',
-    title: 'Internship Aptitude Test',
-    subtitle: 'Certificate of Participation',
-    issuedBy: 'Assessment Platform',
-    img: cert6,
-    url: '#'
   }
 ];
 
-const filters = ['ALL 06', 'HACKATHONS', 'CLOUD', 'CHALLENGES', 'APTITUDE'];
+const filters = ['ALL 07', 'HACKATHONS', 'CLOUD', 'CHALLENGES', 'APTITUDE'];
 
 export default function Certifications() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [activeFilter, setActiveFilter] = useState('ALL 06');
+  const [activeFilter, setActiveFilter] = useState('ALL 07');
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const activeCert = certs[currentIndex];
@@ -103,7 +115,7 @@ export default function Certifications() {
         >
           
           <div className="flex flex-col lg:flex-row items-end gap-[40px]">
-            <h2 className="font-[var(--font-display)] text-[60px] lg:text-[110px] xl:text-[120px] text-[#08090B] leading-[0.88] tracking-tighter m-0 uppercase flex flex-col">
+            <h2 className="font-[var(--font-display)] font-black text-[60px] lg:text-[110px] xl:text-[120px] text-[#08090B] leading-[0.88] tracking-tighter m-0 uppercase flex flex-col">
               <span>PROOF OF</span>
               <span className="text-[#063FF4]">PROGRESS</span>
               <span className="font-[var(--font-serif)] italic text-[24px] lg:text-[45px] text-[#08090B] font-semibold leading-[0.9] mt-[2px] lowercase tracking-normal">
@@ -205,7 +217,7 @@ export default function Certifications() {
             </div>
 
             <div className="font-[var(--font-sans)] text-[18px] lg:text-[22px] text-[#063FF4] font-bold mb-[16px] lg:mb-[24px]">
-              0{currentIndex + 1} / 06
+              {String(currentIndex + 1).padStart(2, '0')} / {String(certs.length).padStart(2, '0')}
             </div>
             <div className="font-[var(--font-sans)] text-[10px] lg:text-[12px] font-bold text-[#063FF4] tracking-[0.15em] uppercase mb-[12px] lg:mb-[16px]">
               {activeCert.category}
@@ -250,7 +262,7 @@ export default function Certifications() {
             {/* <div className="w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[16px]">
               <div className="flex items-center gap-4">
                 <span className="font-[var(--font-sans)] text-[#063FF4] font-bold text-[16px]">
-                  0{currentIndex + 1} / 06
+                  {String(currentIndex + 1).padStart(2, '0')} / {String(certs.length).padStart(2, '0')}
                 </span>
                 <div className="flex gap-2">
                   {certs.map((_, idx) => (
