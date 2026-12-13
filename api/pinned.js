@@ -1,3 +1,4 @@
+
 const sendJson = (res, statusCode, payload) => {
   if (typeof res.status === 'function' && typeof res.json === 'function') {
     return res.status(statusCode).json(payload);
@@ -10,7 +11,8 @@ const sendJson = (res, statusCode, payload) => {
 };
 
 export async function fetchPinnedRepos() {
-  const githubToken = process.env.GITHUB_ACCESS_TOKEN || process.env.GITHUB_TOKEN;
+  const githubToken =
+    process.env.GITHUB_ACCESS_TOKEN || process.env.GITHUB_TOKEN;
 
   if (!githubToken) {
     return { repos: [], error: 'Missing GitHub token' };
@@ -73,6 +75,26 @@ export async function fetchPinnedRepos() {
 }
 
 export default async function handler(req, res) {
+  // CORS configuration for GitHub Pages
+  res.setHeader(
+    'Access-Control-Allow-Origin',
+    'https://aayushbarik07.github.io'
+  );
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Vary', 'Origin');
+
+  // Handle preflight requests
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    return res.end();
+  }
+
+  // Allow only GET requests
+  if (req.method !== 'GET') {
+    return sendJson(res, 405, { error: 'Method not allowed' });
+  }
+
   try {
     const data = await fetchPinnedRepos();
 
@@ -80,13 +102,18 @@ export default async function handler(req, res) {
       return sendJson(res, 500, data);
     }
 
-    if (typeof res.setHeader === 'function') {
-      res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-    }
+    res.setHeader(
+      'Cache-Control',
+      's-maxage=300, stale-while-revalidate=600'
+    );
 
     return sendJson(res, 200, data);
   } catch (error) {
     console.error('Error fetching pinned repos:', error);
-    return sendJson(res, 500, { repos: [], error: 'Unable to fetch pinned repos' });
+
+    return sendJson(res, 500, {
+      repos: [],
+      error: 'Unable to fetch pinned repos',
+    });
   }
 }
