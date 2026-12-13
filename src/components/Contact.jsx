@@ -286,7 +286,7 @@ export default function Contact() {
             <div className="w-full h-[1px] bg-white/20" />
             <footer className="w-full py-6 flex justify-between items-center relative z-20">
               <div className="font-[var(--font-sans)] text-[12px] font-bold tracking-[0.15em] uppercase text-white">
-                © 2026 AAYUSH BARIK
+                Presented by AAYUSH BARIK
               </div>
               <div className="font-[var(--font-sans)] text-[12px] font-bold tracking-[0.15em] uppercase text-white absolute left-1/2 -translate-x-1/2">
                 FULL-STACK DEVELOPER
@@ -503,7 +503,7 @@ export default function Contact() {
               FULL-STACK DEVELOPER
             </div>
             <div className="font-[var(--font-sans)] text-[10px] font-bold tracking-widest uppercase text-white/80">
-              © 2026 AAYUSH BARIK
+              Presented by AAYUSH BARIK
             </div>
             <button onClick={handleScrollToTop} className="mt-2 px-4 py-2 bg-white text-[var(--near-black)] rounded-full font-[var(--font-sans)] text-[10px] font-bold tracking-widest uppercase flex items-center gap-2 shadow-sm cursor-pointer">
               RETURN TO TOP <ArrowUp className="w-3 h-3" />
